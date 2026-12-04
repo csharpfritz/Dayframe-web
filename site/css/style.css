@@ -733,6 +733,28 @@ a.pill:hover {
   color: var(--text);
 }
 
+/* The plain-English summary under the Overview: the part most readers stop at, so it reads in the
+   body text colour, inside a card, rather than in the muted legal grey. */
+.legal .legal-summary {
+  max-width: 72ch;
+  margin: 32px 0 8px;
+  padding: 4px 24px 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--tile-blue);
+  border-radius: var(--radius);
+}
+
+.legal .legal-summary h2 {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 18px;
+}
+
+.legal .legal-summary p {
+  color: var(--text);
+}
+
 .legal a {
   color: var(--tile-blue-light);
 }
