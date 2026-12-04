@@ -39,7 +39,7 @@
     <a class="back-link" href="index.html">&larr; Back to DayFrame</a>
 
     <h1>Privacy Policy</h1>
-    <p class="updated"><strong>Last Updated:</strong> November 9, 2026</p>
+    <p class="updated"><strong>Last Updated:</strong> December 4, 2026</p>
 
     <section>
       <h2>Overview</h2>
@@ -103,6 +103,10 @@
           in.
         </li>
         <li>
+          <strong>Contacts you keep on this device only</strong>, with no account connected, live in
+          that same encrypted database and nowhere else. They are never sent anywhere.
+        </li>
+        <li>
           <strong>Your notes are your own files.</strong> The Notes module reads and writes a vault
           folder that you point it at. DayFrame does not copy it anywhere.
         </li>
@@ -125,8 +129,8 @@
         <li><strong>Email</strong> sends the messages you write, and moves, archives, deletes and marks messages read or unread when you do.</li>
         <li><strong>Calendar</strong> creates, edits and deletes the events you create, edit and delete.</li>
         <li><strong>Contacts</strong> creates, edits and deletes the contacts you create, edit and delete.</li>
-        <li><strong>Mastodon</strong> favorites and bookmarks a post, and undoes either, when you click to, and publishes the posts you write in its compose column.</li>
-        <li><strong>Bluesky</strong> publishes the posts you write in its compose column, and tells Bluesky your notifications have been seen when you mark them all as read.</li>
+        <li><strong>Mastodon</strong> publishes the posts and replies you write, to the audience you choose for each (including only the people it mentions), with any pictures you attach; favorites, bookmarks and boosts a post, and undoes each, when you click to; deletes a post of your own when you confirm; follows, unfollows, mutes and unmutes an account from its profile when you click to; and sends a report about a post or an account to your server's moderators only when you confirm it.</li>
+        <li><strong>Bluesky</strong> publishes the posts, replies and quotes you write, with any pictures you attach; likes and reposts a post, and undoes either, when you click to; deletes a post of your own when you confirm; follows, unfollows, mutes and unmutes an account from its profile when you click to; sends a report about a post or an account to Bluesky's moderation service only when you confirm it; and tells Bluesky your notifications have been seen when you mark them all as read.</li>
         <li><strong>Asana</strong> completes and reopens tasks, changes due dates, adds comments and adds tasks, and, if you click Undo right after adding a comment or task, deletes it again.</li>
       </ul>
       <p>Every other module only reads. DayFrame talks to:</p>
@@ -175,9 +179,12 @@
         </li>
         <li>
           <strong>Bluesky</strong> (<code>bsky.social</code>, <code>bsky.app</code>,
-          <code>cdn.bsky.app</code>) &mdash; sign-in, your timeline and notifications, publishing
-          the posts you write in the compose column, and telling Bluesky your notifications have
-          been seen when you mark them all as read.
+          <code>cdn.bsky.app</code>, <code>public.api.bsky.app</code>) &mdash; sign-in, reading your
+          timeline, notifications, threads, the profiles you open and the searches you add as deck
+          columns (the request carries the search), the number of unread direct
+          messages (never who sent them or what they say), and carrying out the actions listed
+          above. <code>public.api.bsky.app</code> is used only at sign-in, to look up a handle your
+          computer cannot resolve itself; that request carries the handle.
         </li>
         <li>
           <strong>Twitch</strong> (<code>id.twitch.tv</code>, <code>api.twitch.tv</code>) &mdash;
@@ -190,14 +197,17 @@
         </li>
         <li>
           <strong>The Mastodon server you sign in to</strong> &mdash; registering DayFrame as an app
-          on that server, sign-in, reading your home timeline, notifications, favorites and
-          bookmarks, favoriting or bookmarking a post when you click to, and publishing the posts
-          you write in the compose column. DayFrame asks to read your account
-          (<code>read</code>), to change your favorites and bookmarks
-          (<code>write:favourites</code>, <code>write:bookmarks</code>) and to publish posts
-          (<code>write:statuses</code>), and nothing else. It doesn't boost, follow or delete
-          anything. Avatars, attachments, link previews and custom
-          emoji are loaded from the addresses your server gives &mdash; normally its own media host.
+          on that server, sign-in, reading your home timeline, notifications, favorites, bookmarks,
+          threads, the profiles you open and the hashtags you add as deck columns, and carrying out
+          the actions listed above. DayFrame
+          asks to read your account (<code>read</code>), to change your favorites and bookmarks
+          (<code>write:favourites</code>, <code>write:bookmarks</code>), to publish, boost and
+          delete posts (<code>write:statuses</code>), to upload the pictures you attach
+          (<code>write:media</code>), to follow and mute accounts (<code>write:follows</code>,
+          <code>write:mutes</code>) and to send the reports you confirm
+          (<code>write:reports</code>), and nothing else: it can't block anyone or change your
+          profile. Avatars, attachments, link previews and custom emoji are loaded
+          from the addresses your server gives &mdash; normally its own media host.
         </li>
         <li>
           <strong>Asana</strong> (<code>app.asana.com</code>) &mdash; the tasks assigned to you, and
@@ -249,10 +259,26 @@
           you make: ask for each picture (the default), always, or never.
         </li>
         <li>
-          <strong>Any RSS or Atom feed you subscribe to</strong>, including a subreddit you add in
-          RSS settings (<code>www.reddit.com</code>) &mdash; fetching that feed, and the icon it
-          names for itself. A subreddit's icon is the subreddit's own image; one without an image
+          <strong>Any RSS or Atom feed you subscribe to</strong>, including a subreddit you followed
+          before Reddit blocked new feeds from DayFrame (<code>www.reddit.com</code>) &mdash;
+          fetching that feed, and the icon it names for itself. A feed that names no icon gets one
+          from its own website: the icons the site declares, its <code>/favicon.ico</code>, or its
+          preview image. A subreddit's icon is the subreddit's own image; one without an image
           shows Reddit's logo, from <code>www.redditstatic.com</code>.
+        </li>
+        <li>
+          <strong>A website you type into RSS settings to find its feeds</strong>, and the feeds it
+          points to &mdash; reading the top of that site's home page and checking each feed it
+          names, or the usual feed addresses on that site, to offer you its feeds. For a well-known
+          news site on DayFrame's built-in list of popular sites, the feeds that list names for that
+          site are checked instead, from the site's own feed hosts. Nothing is contacted until you
+          type the site or pick it from the list, and nothing is subscribed until you choose.
+        </li>
+        <li>
+          <strong>A podcast's own audio host</strong> &mdash; when you press Play on an episode,
+          DayFrame streams the audio from the address the podcast's feed gives for it. Nothing is
+          fetched from that host until you press Play. The show's art, which is the feed's own
+          icon, is loaded with the feed.
         </li>
         <li>
           <strong>The Microsoft Store</strong>, only if you installed DayFrame from the Store
