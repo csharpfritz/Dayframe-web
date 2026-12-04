@@ -299,6 +299,15 @@ a.pill:hover {
   margin: 0 0 32px;
 }
 
+/* "New since Preview 3": a second grid inside What's new, for visitors catching up on
+   several releases at once. */
+.whats-new-sub {
+  margin: 48px 0 18px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
