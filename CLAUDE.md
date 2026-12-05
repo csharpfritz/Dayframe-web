@@ -3,7 +3,7 @@
 This repository is the static brochure/marketing website for **DayFrame**, a
 desktop-first app for Windows (Mac support is planned) that brings email, calendar, contacts,
 and other personal-productivity modules together behind one Outlook-style
-shell with a Windows-Phone-inspired live-tile navigation rail.
+shell with a glanceable, dynamically updating tile rail.
 
 This repo contains only the marketing site — not the DayFrame application
 itself. There is no build step, framework, or package manager involved; it's
