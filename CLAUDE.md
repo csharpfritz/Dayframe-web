@@ -40,8 +40,9 @@ hand-written HTML/CSS.
 - DayFrame 1.0 is a **public preview in the Microsoft Store**; the current build is
   1.0 Preview 6 (tag `v1.0.0-preview.6`, 2026-12-01, Store package 1.0.6.0)
   (https://apps.microsoft.com/detail/9MW9FNK1H1N3, Store ID `9MW9FNK1H1N3`). The site's
-  download is the official "Download from the Microsoft Store" badge, kept as a local copy in
-  `site/img/ms-store-badge.svg` so visitors never fetch Microsoft artwork just to see the page.
+  download is Microsoft's `<ms-store-badge>` element, whose script and artwork load from
+  `get.microsoft.com`. Each one wraps a plain Store link with a local copy of the badge
+  (`site/img/ms-store-badge.svg`), which shows only when that script doesn't load.
   There is no public zip download: the source repo is private.
 - When a new release ships, update the meta descriptions, the "What's new"
   section (eyebrow date, heading, feature cards), the module tile grid

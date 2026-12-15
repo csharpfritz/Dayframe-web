@@ -124,11 +124,27 @@ a.pill:hover {
   background: rgba(22, 112, 201, 0.24);
 }
 
-/* Microsoft Store badge (Microsoft's own artwork, kept as a local copy in img/). The badge
-   carries its own background and border, so the link adds only spacing and a focus ring. */
+/* Microsoft Store badge: Microsoft's <ms-store-badge> element, loaded from get.microsoft.com.
+   Its image sits in a shadow root and is reachable only as ::part(img); "large" is 104px tall
+   unless sized here. The .store-badge link inside each one (local artwork in img/) shows only
+   when Microsoft's script doesn't load. */
+ms-store-badge {
+  display: inline-block;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+ms-store-badge::part(img) {
+  height: 48px;
+  width: auto;
+}
+
+ms-store-badge.store-badge-sm::part(img) {
+  height: 34px;
+}
+
 .store-badge {
   display: inline-flex;
-  line-height: 0;
   border-radius: 6px;
 }
 
@@ -141,7 +157,8 @@ a.pill:hover {
   height: 34px;
 }
 
-.store-badge:focus-visible {
+.store-badge:focus-visible,
+ms-store-badge::part(img):focus-visible {
   outline: 2px solid var(--tile-blue-light);
   outline-offset: 3px;
 }
@@ -152,6 +169,7 @@ a.pill:hover {
 
 /* DayFrame only runs on Windows: js/platform.js marks every other visitor's page "not-windows",
    which swaps the Store links for a note saying so. */
+.not-windows ms-store-badge,
 .not-windows .store-badge,
 .not-windows .store-only {
   display: none;
