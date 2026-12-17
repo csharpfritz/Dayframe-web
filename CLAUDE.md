@@ -38,7 +38,7 @@ hand-written HTML/CSS.
   UI (bold blue gradient squares, dark navy background) — keep new sections
   and assets consistent with the palette in `style.css`.
 - DayFrame 1.0 is a **public preview in the Microsoft Store**; the current build is
-  1.0 Preview 6 (tag `v1.0.0-preview.6`, 2026-12-01, Store package 1.0.6.0)
+  1.0 Preview 7 (tag `v1.0.0-preview.7`, 2026-12-15, Store package 1.0.7.0)
   (https://apps.microsoft.com/detail/9MW9FNK1H1N3, Store ID `9MW9FNK1H1N3`). The site's
   download is Microsoft's `<ms-store-badge>` element, whose script and artwork load from
   `get.microsoft.com`. Each one wraps a plain Store link with a local copy of the badge
