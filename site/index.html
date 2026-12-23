@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>DayFrame — Your day, in one frame</title>
-<meta name="description" content="DayFrame is a desktop app for Windows that brings your email, calendar, contacts, notes, social feeds, podcasts, boards and more together behind one familiar shell with a glanceable tile rail, in English, German, French or Spanish. Free in the Microsoft Store (1.0 Preview)." />
+<meta name="description" content="DayFrame is a desktop app for Windows that brings your email, calendar, contacts, tasks, notes, social feeds, podcasts, boards and more together behind one familiar shell with a glanceable tile rail, in English, German, French, Spanish, Portuguese or Swedish. Free in the Microsoft Store (1.0 Preview)." />
 
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="img/favicon-32x32.png" sizes="32x32" type="image/png" />
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="DayFrame" />
 <meta property="og:url" content="https://getdayframe.app/" />
 <meta property="og:title" content="DayFrame — Your day, in one frame" />
-<meta property="og:description" content="A desktop app for Windows that brings your email, calendar, contacts, notes, social feeds, podcasts, boards and more together behind one familiar shell with a glanceable tile rail, in English, German, French or Spanish. Free in the Microsoft Store (1.0 Preview)." />
+<meta property="og:description" content="A desktop app for Windows that brings your email, calendar, contacts, tasks, notes, social feeds, podcasts, boards and more together behind one familiar shell with a glanceable tile rail, in English, German, French, Spanish, Portuguese or Swedish. Free in the Microsoft Store (1.0 Preview)." />
 <meta property="og:image" content="https://getdayframe.app/img/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -24,7 +24,7 @@
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="DayFrame — Your day, in one frame" />
-<meta name="twitter:description" content="A desktop app for Windows that brings your email, calendar, contacts, notes, social feeds, podcasts, boards and more together behind one familiar shell with a glanceable tile rail, in English, German, French or Spanish. Free in the Microsoft Store (1.0 Preview)." />
+<meta name="twitter:description" content="A desktop app for Windows that brings your email, calendar, contacts, tasks, notes, social feeds, podcasts, boards and more together behind one familiar shell with a glanceable tile rail, in English, German, French, Spanish, Portuguese or Swedish. Free in the Microsoft Store (1.0 Preview)." />
 <meta name="twitter:image" content="https://getdayframe.app/img/og-image.png" />
 
 <link rel="canonical" href="https://getdayframe.app/" />
@@ -83,7 +83,7 @@
               <img src="img/ms-store-badge.svg" alt="Download from the Microsoft Store" width="161" height="44" />
             </a>
           </ms-store-badge>
-          <a class="cta cta-outline" href="#whats-new">What's new in 1.0 Preview 7</a>
+          <a class="cta cta-outline" href="#whats-new">What's new in 1.0 Preview 8</a>
         </div>
         <p class="mac-soon">
           <span class="pill">Coming soon</span>
@@ -128,28 +128,133 @@
 
   <section class="whats-new" id="whats-new">
     <div class="wrap">
-      <p class="eyebrow">1.0 Preview 7 · December 2026</p>
-      <h2>What's new in 1.0 Preview 7</h2>
+      <p class="eyebrow">1.0 Preview 8 · December 2026</p>
+      <h2>What's new in 1.0 Preview 8</h2>
       <p class="whats-new-lede">
-        DayFrame in your language, and one search for every account. Preview 7 adds no new module;
-        it finishes and connects the ones you have. It arrives through the Store's own updates, so
-        if you already have DayFrame it updates on its own. And if you last looked in October, the
-        previews since brought a lot with them. It's all below.
+        Know the people you work with, and keep track of what you owe them. Preview 8 adds Tasks, a
+        history on every contact, and groups of people. It arrives through the Store's own updates,
+        so if you already have DayFrame it updates on its own. And if you last looked in October,
+        the previews since brought a lot with them. It's all below.
       </p>
 
       <div class="feature-grid">
 
         <article class="feature">
-          <h3>German, French and Spanish</h3>
+          <h3>New: Tasks</h3>
           <p>
-            DayFrame now speaks German, French and Spanish as well as English, across the shell and
-            every module, and follows your Windows language. Dates and times follow your region too.
+            Your own lists, with due dates, steps, repeating tasks, reminders and My Day, kept on your PC.
+            Type <em>Pay the rent tomorrow</em> and DayFrame sets the date. Bring your lists over from
+            Microsoft To Do, or make a task from an email or a GitHub issue and block time for it on your
+            calendar.
+          </p>
+          <p>
+            Tasks starts off. Turn it on in Settings, under Modules.
+          </p>
+          <button type="button" class="shot-trigger feature-shot" aria-label="View larger image">
+            <picture>
+              <source srcset="img/screens/tasks.webp" type="image/webp" />
+              <img src="img/screens/tasks.png" alt="DayFrame's Tasks module with sample tasks: smart lists such as My Day and Planned beside lists grouped under Home and Work, a list of tasks with due dates, and the open task Pay the rent with its steps, due date, reminder, repeat and notes" loading="lazy" />
+            </picture>
+          </button>
+        </article>
+
+        <article class="feature">
+          <h3>What happened with each person</h3>
+          <p>
+            Open a contact and see your mail, meetings, GitHub items, Asana tasks, and Bluesky and Mastodon
+            posts with that person, in one list. Schedule a meeting with them from the same card, or pin
+            them to the rail as their own tile.
+          </p>
+          <button type="button" class="shot-trigger feature-shot" aria-label="View larger image">
+            <picture>
+              <source srcset="img/screens/contact-timeline.webp" type="image/webp" />
+              <img src="img/screens/contact-timeline.png" alt="A sample contact's card in DayFrame, with buttons to email them, schedule a meeting and pin them to the rail, a linked GitHub account, and an Activity list with an upcoming meeting and an earlier email" loading="lazy" />
+            </picture>
+          </button>
+        </article>
+
+        <article class="feature">
+          <h3>Groups of people</h3>
+          <p>
+            Put people in a group, such as a project team or your family. One page shows what is new with
+            everyone in it, and what they did together. Email the whole group at once, or pin it to the
+            rail.
+          </p>
+          <button type="button" class="shot-trigger feature-shot" aria-label="View larger image">
+            <picture>
+              <source srcset="img/screens/contact-group.webp" type="image/webp" />
+              <img src="img/screens/contact-group.png" alt="A sample contact group called Offsite team in DayFrame: its two members, a box for a group email address, and an Activity list of shared meetings and mail, each marked Together" loading="lazy" />
+            </picture>
+          </button>
+        </article>
+
+        <article class="feature">
+          <h3>Email attachments</h3>
+          <p>
+            Save the files you receive, open a saved one after DayFrame asks, and forward a message with
+            its files. A contact card can go straight into Contacts, and a calendar file into Calendar.
+            Nothing downloads or opens until you choose it.
+          </p>
+        </article>
+
+        <article class="feature">
+          <h3>Fresh boards and tiles</h3>
+          <p>
+            Build a board about one person, or add a month view with today's agenda, podcasts with playback
+            controls, your next Transit departures, or who is live on Twitch. Pin a weather location, your
+            next stream or Twitch's Live now to the rail.
+          </p>
+          <p>
+            Tiles now tilt when they change, with four other animations to pick from.
+          </p>
+        </article>
+
+        <article class="feature">
+          <h3>Fireworks for New Year</h3>
+          <p>
+            A free New Year pack for your tiles: fireworks that launch and burst, streamers, a midnight
+            clock, a party hat, a toast, lucky charms and twelve grapes. The Pride pack is now called
+            Shapes, with the same stripes, stars, hearts and flags.
+          </p>
+          <button type="button" class="shot-trigger feature-shot" aria-label="View larger image">
+            <picture>
+              <source srcset="img/screens/ornaments-new-year.webp" type="image/webp" />
+              <img src="img/screens/ornaments-new-year.png" alt="DayFrame's ornament picker showing the Winter pack, from icicles to a penguin, and the New Year pack: Fireworks, Streamers and Confetti, Midnight Clock, Party Hat, Toast, Lucky Charms and Twelve Grapes, with Fireworks chosen" loading="lazy" />
+            </picture>
+          </button>
+        </article>
+
+        <article class="feature">
+          <h3>Portuguese and Swedish</h3>
+          <p>
+            DayFrame now speaks six languages: English, German, French, Spanish, Portuguese and Swedish. It
+            follows your Windows language, or you can choose one in Settings.
           </p>
           <p>
             These are first translations. If something sounds wrong in your language,
             <a class="contact-link" href="mailto:info@getdayframe.app?subject=DayFrame%20translation">tell us</a>.
           </p>
         </article>
+
+        <article class="feature">
+          <h3>Also in Preview 8</h3>
+          <ul>
+            <li>Calendar adds and removes guests on an event, and keeps 90 days of past events.</li>
+            <li>Bluesky shows your saved posts and lists, and Mastodon your lists.</li>
+            <li>Save an RSS article as a note.</li>
+            <li>Right-click a misspelled word for suggestions.</li>
+            <li>A contact made from a social profile can keep its picture as the photo.</li>
+            <li>Twitch can show the live channels you follow as pictures, on your tile and boards. It's off
+              until you turn it on.</li>
+            <li>Fixes: an event moved past a clock change keeps its time, notifications-only tiles stop once
+              you open the module, and turning a module off works everywhere.</li>
+          </ul>
+        </article>
+
+      </div>
+
+      <h3 class="whats-new-sub">New since Preview 3</h3>
+      <div class="feature-grid">
 
         <article class="feature">
           <h3>One search for every account</h3>
@@ -173,38 +278,6 @@
             pin a set to the rail as its own tile, and put its agenda or day view on a board.
           </p>
         </article>
-
-        <article class="feature">
-          <h3>People, connected</h3>
-          <p>
-            A contact's card shows the Bluesky, Mastodon, GitHub and Asana accounts of the people
-            you know. GitHub has pages for the people you work with, and a pull request lists its
-            reviewers. Select several contacts to delete them at once.
-          </p>
-        </article>
-
-        <article class="feature">
-          <h3>Also in Preview 7</h3>
-          <ul>
-            <li>RSS feeds can show unread articles only, in the feed, its pinned tile and its
-              widget.</li>
-            <li>GitHub opens about ten times faster after a restart.</li>
-            <li>Sports: find any team from the page, and unpin a team where you pinned it.</li>
-            <li>Choose which modules count on the taskbar badge.</li>
-            <li>Pane zoom reaches Bluesky and Calendar, with a button back to 100%.</li>
-            <li>Easier-to-read text on buttons and links in every theme.</li>
-            <li>Settings, saved lists and layouts save reliably however large they grow.</li>
-            <li>Fixes: no more blank contacts after a Google sync, a link to the same item opens it
-              every time, and a sign-in survives its browser tab closing early.</li>
-            <li>The Autumn ornaments have left until next October, and your choices are kept. The
-              December lights are still here.</li>
-          </ul>
-        </article>
-
-      </div>
-
-      <h3 class="whats-new-sub">New since Preview 3</h3>
-      <div class="feature-grid">
 
         <article class="feature">
           <h3>Ornaments for December</h3>
@@ -296,7 +369,13 @@
             <li>Keyboard: Esc or Ctrl+W closes Settings, Ctrl+/ lists the shortcuts, and you can walk
               the tiles with the keyboard.</li>
             <li>DayFrame remembers its window size and position.</li>
-            <li>GitHub stays signed in, and has saved views.</li>
+            <li>GitHub stays signed in, has saved views and pages for the people you work with, and opens
+              about ten times faster after a restart.</li>
+            <li>A contact's card shows their Bluesky, Mastodon, GitHub and Asana accounts, and you can
+              delete several contacts at once.</li>
+            <li>RSS feeds can show unread articles only, in the feed, its pinned tile and its
+              widget.</li>
+            <li>Choose which modules count on the taskbar badge.</li>
             <li>Email has a compact header you can expand; Calendar opens on the view you last
               used.</li>
             <li>In a narrow window, the toolbar keeps every action under More actions.</li>
@@ -316,7 +395,7 @@
     <div class="wrap">
       <h2>Built to grow, module by module</h2>
       <p class="modules-lede">
-        Seven everyday modules start on, ten more are a switch away in Settings, and Boards
+        Seven everyday modules start on, eleven more are a switch away in Settings, and Boards
         pulls them all together. More arrive over time.
       </p>
 
@@ -361,6 +440,12 @@
         <div class="tile tile-live">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 21H6.25A3.25 3.25 0 0 1 3 17.75V9.5h8.5zm9.5-3.25c0 1.8-1.46 3.25-3.25 3.25H13v-5h8zM17.75 3C19.55 3 21 4.46 21 6.25v8.25h-8V3zM11.5 8H3V6.25C3 4.45 4.46 3 6.25 3h5.25z"/></svg>
           <span>Boards</span>
+        </div>
+
+        <div class="tile tile-optin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.7 3.3a1 1 0 0 0-1.4 0L4 4.58l-.3-.3a1 1 0 0 0-1.4 1.42l1 1a1 1 0 0 0 1.4 0l2-2a1 1 0 0 0 0-1.42M21 17H9.88a1 1 0 0 0 .12 2h11l.12-.01a1 1 0 0 0-.12-2m0-6H9.88a1 1 0 0 0 .12 2h11.12a1 1 0 0 0-.12-2m0-6H9.88A1 1 0 0 0 10 7h11.12A1 1 0 0 0 21 5M6.7 16.3a1 1 0 0 0-1.4 0L4 17.58l-.3-.3a1 1 0 0 0-1.4 1.42l1 1a1 1 0 0 0 1.4 0l2-2a1 1 0 0 0 0-1.42M5.3 9.8a1 1 0 0 1 1.4 1.4l-2 2a1 1 0 0 1-1.4 0l-1-1a1 1 0 1 1 1.4-1.4l.3.29z"/></svg>
+          <span>Tasks</span>
+          <small>opt-in</small>
         </div>
 
         <div class="tile tile-optin">
@@ -434,11 +519,6 @@
         </div>
 
         <div class="tile tile-muted">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.7 3.3a1 1 0 0 0-1.4 0L4 4.58l-.3-.3a1 1 0 0 0-1.4 1.42l1 1a1 1 0 0 0 1.4 0l2-2a1 1 0 0 0 0-1.42M21 17H9.88a1 1 0 0 0 .12 2h11l.12-.01a1 1 0 0 0-.12-2m0-6H9.88a1 1 0 0 0 .12 2h11.12a1 1 0 0 0-.12-2m0-6H9.88A1 1 0 0 0 10 7h11.12A1 1 0 0 0 21 5M6.7 16.3a1 1 0 0 0-1.4 0L4 17.58l-.3-.3a1 1 0 0 0-1.4 1.42l1 1a1 1 0 0 0 1.4 0l2-2a1 1 0 0 0 0-1.42M5.3 9.8a1 1 0 0 1 1.4 1.4l-2 2a1 1 0 0 1-1.4 0l-1-1a1 1 0 1 1 1.4-1.4l.3.29z"/></svg>
-          <span>Tasks</span>
-        </div>
-
-        <div class="tile tile-muted">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2.51a3.8 3.8 0 0 0-2.8 0l-2.2.9L18 7.12l3.37-1.3q-.21-.17-.46-.28zM22 7.2l-9.25 3.58v10.92q.33-.07.66-.2l7.5-3.04c.66-.27 1.09-.91 1.09-1.62zM11.25 21.7V10.77L2 7.19v9.64c0 .71.43 1.35 1.1 1.62l7.5 3.04q.31.13.65.2M2.63 5.83 12 9.45l3.92-1.52-9.55-3.7L3.1 5.54q-.25.1-.46.28"/></svg>
           <span>Parcel&nbsp;Tracking</span>
         </div>
@@ -484,8 +564,10 @@
               These three share one connection per account — a Google sign-in, or IMAP, CalDAV
               and CardDAV for providers such as Yahoo, Posteo, Mailbox.org, Zoho, GMX, WEB.DE,
               IONOS, StartMail and STRATO, or your own server. Contacts can also live on this device
-              only, with no account at all, and a contact's card shows the social and GitHub
-              accounts that person uses. Group calendars into sets and pin a set to the rail.
+              only, with no account at all. A contact's card shows the social and GitHub accounts that
+              person uses and what happened with them, and groups let you follow and email several
+              people at once. Save and forward attachments, invite guests to events, and group
+              calendars into sets you can pin to the rail.
             </p>
           </div>
         </div>
@@ -523,6 +605,16 @@
               there, and keep playing while you switch modules. Pin any feed to the rail as its own
               tile, in its own colors, and show its unread articles only. Remote content is sandboxed, and images stay blocked until
               you allow them.
+            </p>
+          </div>
+        </div>
+
+        <div class="blurb blurb-text-only">
+          <div class="blurb-text">
+            <h3>Tasks</h3>
+            <p>
+              Your own lists and My Day, with steps, repeats and reminders. No account needed: your
+              tasks stay on your PC, and you can export a copy whenever you like.
             </p>
           </div>
         </div>
@@ -596,9 +688,10 @@
           arrange the pieces of your day exactly how you want to see them.
         </p>
         <p class="boards-widgets">
-          Widgets available today: recent Email, Calendar agenda and day view for all your calendars or one set, a Contacts
-          person, recent Notes, GitHub repository and saved-view activity, Asana tasks and
-          projects, Weather conditions, a Clock, recent RSS items, Bluesky and Mastodon posts,
+          Widgets available today: recent Email, Calendar agenda and day view for all your calendars or one set, a
+          month view with today's agenda, a Contacts person and what happened with them, Tasks, recent Notes, GitHub repository and saved-view activity, Asana tasks and
+          projects, Weather conditions, a Clock, recent RSS items, podcasts, Transit departures, Twitch's Live now and
+          Next stream, Bluesky and Mastodon posts,
           Market News quotes and watchlists, Sports scores and teams, and Space Launch's next launch, upcoming launches and people in space.
         </p>
         <ul class="feature-list">
@@ -642,10 +735,12 @@
         <li>Built-in contrast checking</li>
         <li>Customizable tile chrome</li>
         <li>A library of tile textures, and any tile color you like</li>
-        <li>Seasonal tile ornaments: Pride, Autumn, December Holidays and Winter</li>
+        <li>Tile ornaments: Shapes all year, and seasonal packs such as New Year, December Holidays
+          and Winter</li>
+        <li>Five tile animations, or none at all</li>
         <li>A Weather tile that follows the weather outside</li>
         <li>A primary button color of your own</li>
-        <li>DayFrame in English, German, French or Spanish</li>
+        <li>DayFrame in English, German, French, Spanish, Portuguese or Swedish</li>
       </ul>
       <p class="muted">
         Accessibility — contrast and legibility — is preserved across every theme.
