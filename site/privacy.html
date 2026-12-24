@@ -39,7 +39,7 @@
     <a class="back-link" href="index.html">&larr; Back to DayFrame</a>
 
     <h1>Privacy Policy</h1>
-    <p class="updated"><strong>Last Updated:</strong> December 16, 2026</p>
+    <p class="updated"><strong>Last Updated:</strong> December 23, 2026</p>
 
     <section>
       <h2>Overview</h2>
@@ -126,6 +126,15 @@
           that same encrypted database and nowhere else. They are never sent anywhere.
         </li>
         <li>
+          <strong>Your tasks and contact groups</strong> live in that same encrypted database and
+          are never sent anywhere. Disconnecting an account does not delete them; deleting
+          DayFrame's data does (see below). If you export your tasks, the file you save is not encrypted.
+        </li>
+        <li>
+          <strong>Contact photos you save in DayFrame</strong> are also kept in that database, so
+          showing them contacts nobody.
+        </li>
+        <li>
           <strong>Your notes are your own files.</strong> The Notes module reads and writes a vault
           folder that you point it at. DayFrame does not copy it anywhere.
         </li>
@@ -145,9 +154,9 @@
         DayFrame. Today those actions are:
       </p>
       <ul>
-        <li><strong>Email</strong> sends the messages you write, and moves, archives, deletes and marks messages read or unread when you do.</li>
-        <li><strong>Calendar</strong> creates, edits and deletes the events you create, edit and delete.</li>
-        <li><strong>Contacts</strong> creates, edits and deletes the contacts you create, edit and delete.</li>
+        <li><strong>Email</strong> sends the messages you write, and moves, archives, deletes and marks messages read or unread when you do. An attachment is downloaded only when you save it or forward its message, and a saved file is opened only after you confirm.</li>
+        <li><strong>Calendar</strong> creates, edits and deletes the events you create, edit and delete, including the guests you add or remove. Your calendar service may email those guests: with Google you choose whether it does, Microsoft always does, and another calendar server decides for itself.</li>
+        <li><strong>Contacts</strong> creates, edits and deletes the contacts you create, edit and delete. In Google or Microsoft contacts, linking someone's social or GitHub account also saves that profile's address on the contact, and a profile picture is saved as the contact's photo when you choose to use it.</li>
         <li><strong>Mastodon</strong> publishes the posts and replies you write, to the audience you choose for each (including only the people it mentions), with any pictures you attach; favorites, bookmarks and boosts a post, and undoes each, when you click to; deletes a post of your own when you confirm; follows, unfollows, mutes and unmutes an account from its profile when you click to; and sends a report about a post or an account to your server's moderators only when you confirm it.</li>
         <li><strong>Bluesky</strong> publishes the posts, replies and quotes you write, with any pictures you attach; likes and reposts a post, and undoes either, when you click to; deletes a post of your own when you confirm; follows, unfollows, mutes and unmutes an account from its profile when you click to; sends a report about a post or an account to Bluesky's moderation service only when you confirm it; and tells Bluesky your notifications have been seen when you mark them all as read.</li>
         <li><strong>Asana</strong> completes and reopens tasks, changes due dates, adds comments and adds tasks, and, if you click Undo right after adding a comment or task, deletes it again.</li>
@@ -190,19 +199,23 @@
           from that account through Microsoft Graph. Contacts reads and changes your contacts, and
           reads their photos, through Microsoft Graph when you choose that account in Contacts
           settings. Calendar reads and changes your calendars and events through Microsoft Graph
-          once you choose that account in Calendar settings.
+          once you choose that account in Calendar settings. If you import tasks from
+          your Microsoft account, DayFrame asks then for permission to read them
+          (<code>Tasks.Read</code>) and copies them to your computer; it cannot change them there.
         </li>
         <li>
           <strong>GitHub</strong> (<code>github.com</code>, <code>api.github.com</code>) &mdash;
           sign-in, and your issues, pull requests and notifications. When you open someone's page in
           the GitHub module, or a pull request that has reviewers, DayFrame also reads the public
           GitHub profile of that person or those reviewers, and, for a page you open, the accounts
-          on other sites that the profile lists.
+          on other sites that the profile lists. It also reads the profile of a contact's linked
+          GitHub account when you ask DayFrame to fill in missing contact photos.
         </li>
         <li>
           <strong>Bluesky</strong> (<code>bsky.social</code>, <code>bsky.app</code>,
           <code>cdn.bsky.app</code>, <code>public.api.bsky.app</code>) &mdash; sign-in, reading your
-          timeline, notifications, threads, the profiles you open and the searches you add as deck
+          timeline, notifications, saved posts, lists, threads, the profiles you open, the recent
+          posts of your contacts (see below) and the searches you add as deck
           columns (the request carries the search), the number of unread direct
           messages (never who sent them or what they say), and carrying out the actions listed
           above. <code>public.api.bsky.app</code> is used only at sign-in, to look up a handle your
@@ -215,12 +228,17 @@
           read your follows (<code>user:read:follows</code>), your follower count
           (<code>moderator:read:followers</code>) and your subscriber count
           (<code>channel:read:subscriptions</code>), and nothing else: it can't post, chat or change
-          your channel. Your own profile picture is the one image it loads.
+          your channel. Your own profile picture is the one image it loads, unless you turn on
+          <strong>Show stream pictures</strong> in Twitch settings (off by default). DayFrame then
+          downloads screenshots of the live channels you follow from Twitch's image server
+          (<code>static-cdn.jtvnw.net</code>), about every five minutes while the Live now tile is
+          pinned or a board is showing them as a carousel. They are never written to disk.
         </li>
         <li>
           <strong>The Mastodon server you sign in to</strong> &mdash; registering DayFrame as an app
           on that server, sign-in, reading your home timeline, notifications, favorites, bookmarks,
-          threads, the profiles you open and the hashtags you add as deck columns, and carrying out
+          lists, threads, the profiles you open, the recent posts of your contacts (see below) and
+          the hashtags you add as deck columns, and carrying out
           the actions listed above. DayFrame
           asks to read your account (<code>read</code>), to change your favorites and bookmarks
           (<code>write:favourites</code>, <code>write:bookmarks</code>), to publish, boost and
@@ -314,6 +332,19 @@
         </li>
       </ul>
       <p>
+        <strong>Your contacts' posts.</strong> When a contact has a linked Bluesky or Mastodon
+        account and you are signed in to that service, DayFrame reads that person's recent posts
+        with your account, so it can show them on the contact's card. It does this
+        when you open the contact or a group they are in, when you ask for older posts, and when
+        DayFrame starts for the people and groups you have pinned. The rest of a contact's activity
+        list comes from what DayFrame already holds on your computer.
+      </p>
+      <p>
+        <strong>Contact photos.</strong> When you choose to use someone's profile picture as their
+        photo, or to fill in missing photos, DayFrame downloads it once from the address their
+        Bluesky, Mastodon, GitHub or Asana profile gives.
+      </p>
+      <p>
         Each request goes straight from your computer to that service. If you do not connect an
         account or add a feed, DayFrame never contacts it. You remain subject to the privacy
         policies and terms of the services you choose to connect.
@@ -345,7 +376,7 @@
         <li>
           <strong>See and change the events on your calendars</strong>
           (<code>calendar.events</code>) &mdash; to show your events and to create, edit or delete
-          the events you create, edit or delete in DayFrame.
+          the events you create, edit or delete in DayFrame, with the guests you invite.
         </li>
         <li>
           <strong>See the list of your calendars</strong> (<code>calendar.calendarlist.readonly</code>)
@@ -354,7 +385,8 @@
         </li>
         <li>
           <strong>See and change your contacts</strong> (<code>contacts</code>) &mdash; to show your
-          contacts and to save the changes you make in DayFrame.
+          contacts and to save the changes you make in DayFrame, including linked profile addresses
+          and photos.
         </li>
         <li>
           <strong>See your primary email address</strong> (<code>userinfo.email</code>) &mdash; so
