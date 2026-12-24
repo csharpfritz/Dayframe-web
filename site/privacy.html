@@ -39,7 +39,7 @@
     <a class="back-link" href="index.html">&larr; Back to DayFrame</a>
 
     <h1>Privacy Policy</h1>
-    <p class="updated"><strong>Last Updated:</strong> December 23, 2026</p>
+    <p class="updated"><strong>Last Updated:</strong> December 24, 2026</p>
 
     <section>
       <h2>Overview</h2>
@@ -48,16 +48,25 @@
         you choose &mdash; mail, calendar, contacts, code hosting, social, news and more &mdash; and
         shows them in one place.
       </p>
-      <p>This Privacy Policy explains how DayFrame handles information.</p>
+      <p>
+        This Privacy Policy explains how DayFrame handles information. It also covers the iPad and
+        iPhone versions, which are in testing: there, &ldquo;your computer&rdquo; means that device.
+        One thing is different while they are tested through Apple's TestFlight: Apple gives us crash
+        reports and basic usage information about the test build, along with any feedback or
+        screenshot you choose to send, under Apple's own terms. DayFrame itself still sends us
+        nothing.
+      </p>
     </section>
 
     <section class="legal-summary" aria-labelledby="in-plain-english">
       <h2 id="in-plain-english">In Plain English</h2>
       <p>
         <strong>Your data is your data.</strong> There is no DayFrame server and no DayFrame account:
-        your mail, calendar, contacts, notes and everything else you see in DayFrame stay on your
-        computer, the copies DayFrame keeps are encrypted, and nothing about how you use the app is
-        ever sent to us or anyone else.
+        your mail, calendar, contacts, notes and everything else you see in DayFrame are never sent
+        to us by DayFrame, and neither is anything about how you use the app. The mail, events and contacts
+        DayFrame keeps so it can show them are in an encrypted database on your computer. Its
+        settings, its log and crash files, pictures you add to a board and some cached pictures are
+        not encrypted.
       </p>
       <p>
         DayFrame talks only to the services, feeds and places you choose to add, straight from your
@@ -65,8 +74,9 @@
         when you ask it to.
       </p>
       <p>
-        You can disconnect any account or remove DayFrame whenever you like, and the rest of this
-        page explains exactly what each step deletes.
+        You can disconnect any account or remove DayFrame whenever you like. Disconnecting an account
+        does not delete everything: this page explains what each step deletes,
+        <a href="#what-stays">what stays</a>, and how to remove that too.
       </p>
     </section>
 
@@ -79,10 +89,10 @@
         us.
       </p>
       <p>
-        DayFrame contains no analytics, no telemetry and no crash reporting: nothing about how you
-        use it, or about a crash, is ever sent anywhere. It does keep two kinds of diagnostic file
-        <strong>on your computer only</strong>, so that a problem can be investigated if you choose
-        to share them:
+        DayFrame contains no analytics, no telemetry and no crash reporting: DayFrame itself never sends
+        anything about how you use it, or about a crash, anywhere. (For TestFlight test builds, see the
+        Overview for what Apple gives us.) It does make diagnostic files, so that a problem can be investigated if you choose to share them. <strong>DayFrame keeps
+        them on your computer</strong>:
       </p>
       <ul>
         <li>
@@ -91,12 +101,39 @@
           details. Crash files older than 30 days are deleted at startup.
         </li>
         <li>
-          <strong>A log</strong> of what the app did, one file a day, with the last seven kept.
+          <strong>A log</strong> of what the app did. A new file starts each day, or sooner if one
+          grows large, and the seven newest are kept, however old they are.
         </li>
       </ul>
       <p>
-        Both are written to the <code>DayFrame</code> folder under <code>%LOCALAPPDATA%</code>.
-        DayFrame never uploads either one.
+        On Windows, crash files and logs are written to the <code>DayFrame</code> folder under
+        <code>%LOCALAPPDATA%</code>; for a Microsoft Store install, Windows may keep that folder
+        inside the package's own data instead. On an iPad or iPhone they are in the app's own
+        storage, so a backup of the device can include them. DayFrame never uploads them.
+      </p>
+      <p>
+        DayFrame also adds timings and errors from drawing its tile rail to a small file,
+        <code>DayFrame_splitter.log</code>, in your system's temporary folder (<code>%TEMP%</code> on
+        Windows). It is not encrypted and never uploaded, and you can delete it at any time.
+      </p>
+      <p>
+        <strong>Log and crash files are plain text, not encrypted</strong>, and can hold some details of your
+        accounts and of what you did:
+      </p>
+      <ul>
+        <li>the addresses of the feeds you follow, and up to 500 characters of what a failed feed sent back;</li>
+        <li>account email addresses, mail folder names and calendar identifiers;</li>
+        <li>the names of GitHub repositories;</li>
+        <li>the identifiers of Bluesky posts and accounts, which show what you liked and whom you followed;</li>
+        <li>the names of searches you saved;</li>
+        <li>the names and paths of files and folders, such as a note's. On Windows a path often contains your Windows user name;</li>
+        <li>the text of an error a provider sent back.</li>
+      </ul>
+      <p>
+        A private feed's address usually contains the key that opens it, so if you follow one, treat
+        a log like a password, and read a file before you send it to anyone. DayFrame does not set
+        out to write the subjects or text of your messages there. Disconnecting an account does not
+        remove these files. You can <a href="#log-files">delete them yourself</a> at any time.
       </p>
     </section>
 
@@ -115,20 +152,22 @@
           the first time DayFrame runs.
         </li>
         <li>
-          <strong>That key, and your access tokens for every connected account, are held in Windows'
-          own secure storage</strong>, not in a file DayFrame writes. So are a mail password or app
+          <strong>That key, and your access tokens for every connected account, are held in your
+          system's own secure storage</strong>, not in a file DayFrame writes. So are a mail password or app
           password for a Yahoo, AOL or other IMAP account (stored only after the mail server has
           accepted it), an Asana token you paste in, and the TripIt calendar feed address you paste
           in.
         </li>
         <li>
           <strong>Contacts you keep on this device only</strong>, with no account connected, live in
-          that same encrypted database and nowhere else. They are never sent anywhere.
+          that same encrypted database. DayFrame never sends them anywhere.
         </li>
         <li>
-          <strong>Your tasks and contact groups</strong> live in that same encrypted database and
-          are never sent anywhere. Disconnecting an account does not delete them; deleting
-          DayFrame's data does (see below). If you export your tasks, the file you save is not encrypted.
+          <strong>Your tasks, boards and contact groups</strong> live in that same encrypted
+          database, and DayFrame never sends them anywhere. Disconnecting an account does not delete
+          them, even where they repeat something from that account; deleting DayFrame's data does
+          (see below). Pictures you add to a board are kept as ordinary files, not encrypted, in
+          DayFrame's own folder.
         </li>
         <li>
           <strong>Contact photos you save in DayFrame</strong> are also kept in that database, so
@@ -136,14 +175,41 @@
         </li>
         <li>
           <strong>Your notes are your own files.</strong> The Notes module reads and writes a vault
-          folder that you point it at. DayFrame does not copy it anywhere.
+          folder that you point it at, or a DayFrame Notes folder that it makes in your Documents if
+          you have not chosen one. To list and link your notes quickly, DayFrame keeps their
+          names, links, the lines those links are on and the first couple of hundred characters of each
+          in its encrypted database.
+          It sends none of it anywhere.
         </li>
         <li>
           <strong>Your settings</strong> &mdash; which modules are on, the tile layout, theme, pane
-          zoom, folder choices &mdash; are stored in Windows' application settings for DayFrame and
-          are <strong>not</strong> encrypted. They hold preferences, not message content.
+          zoom, folder choices &mdash; are stored in your system's application settings for DayFrame
+          and are <strong>not</strong> encrypted. They hold no messages, events, contacts or
+          passwords, but they do hold some details of your accounts: the address of each account you
+          connect, the last mail folder you had open and which accounts you collapsed in the list,
+          the address of a calendar or contacts server and the account it uses, and your email
+          signature.
+        </li>
+        <li>
+          <strong>Pictures from messages and posts, and other pictures loaded from the
+          internet</strong>, such as profile and article pictures, can be kept, unencrypted, in the
+          cache of the web view your system provides and DayFrame uses to show its pages, like the
+          cache of a web browser. That includes pictures you allowed in a message. DayFrame does not
+          clear that cache.
+        </li>
+        <li>
+          <strong>Files you save or export</strong> from DayFrame, such as an attachment or your
+          tasks, are ordinary files where you put them, and are not encrypted by DayFrame.
         </li>
       </ul>
+      <p>
+        <strong>Backups of an iPad or iPhone.</strong> By default, iOS includes an app's data in
+        iCloud and computer backups of the device. Such a backup can hold DayFrame's encrypted
+        database, and its settings, logs, crash files, board pictures and any notes kept in DayFrame's own
+        storage, which DayFrame does not encrypt. Depending
+        on the kind of backup, it can also hold the keychain entries with the database key and your
+        sign-ins.
+      </p>
     </section>
 
     <section>
@@ -399,27 +465,55 @@
       </p>
       <p>
         A local copy is kept on your device so the app works offline and does not re-download the
-        same messages repeatedly. That copy is held in the encrypted database described above, and
-        the key for it is stored in Windows' own secure storage, as are the access tokens for every
-        account you connect.
+        same messages repeatedly. Your messages, events and contacts are held in the encrypted
+        database described above, and the key for it is stored in your system's own secure storage,
+        as are the access tokens for every account you connect.
       </p>
       <p>
-        DayFrame does not use Google user data for advertising, does not sell or transfer it, and no
-        human at DayFrame reads it. There is nowhere for anyone at DayFrame to read it from.
+        DayFrame does not use Google user data for advertising, does not sell or transfer it, and no human
+        at DayFrame reads it, unless you choose to send us a screenshot or file that shows it.
       </p>
       <p>
         <strong>Protection.</strong> Google data travels between Google and your computer over
-        HTTPS (TLS), and the local copy is encrypted as described above.
+        HTTPS (TLS), and your messages, events and contacts are kept in the encrypted database. A few
+        details are kept outside it and are not encrypted: your Google account's address in
+        DayFrame's settings; that address, mail folder names, calendar identifiers and Google's error
+        text in log and crash files; and pictures you allowed in a message, in the web view's cache.
       </p>
       <p>
         <strong>Retention and deletion.</strong> The local copy is kept for as long as your Google
-        account is connected. Disconnecting Google in Settings &rarr; Shared Providers deletes it,
-        together with the stored credentials, and revokes DayFrame's access at Google; uninstalling
-        DayFrame deletes it too (see &ldquo;Deleting Your Data and Revoking Access&rdquo; below).
+        account is connected. Disconnecting Google in Settings &rarr; Shared Providers deletes that
+        copy, together with the stored credentials, and revokes DayFrame's access at Google. If
+        DayFrame is fetching from Google at that very moment, or the power fails within moments, part
+        of the copy can return; connecting and disconnecting again deletes it.
+      </p>
+      <p>
+        Some things can stay on your device after you disconnect. What you made or chose from your
+        Google data stays until you delete it: a task made from an email keeps the email's subject
+        and enough to find the email again, a contact group keeps its members' names and email
+        addresses, and a photo you saved to a contact stays. The text a tile last showed, such as a
+        few unread subjects and senders, can stay in the encrypted database. Log and crash files, a
+        few settings and pictures you allowed in a message can stay, and are not encrypted. And a
+        database that DayFrame could not open is kept, encrypted, under another name; it can hold
+        cached Gmail messages, events and contacts, and disconnecting does not remove it.
+        <a href="#what-stays">What Stays After You Disconnect an Account</a> lists all of it and says
+        how to find and delete that file.
+      </p>
+      <p>
+        Removing DayFrame's data deletes all of this from the device, apart from files you saved
+        yourself: uninstall the Microsoft Store version, delete the app on iPad or iPhone, or delete
+        the zip version's two folders and its program folder. On an iPad or iPhone, disconnect first,
+        because iOS can keep sign-in credentials after the app is deleted. If the Store version
+        brought your data over from a zip install, delete that install's folders too.
+        <a href="#deleting-your-data">Deleting Your Data and Revoking Access</a> has the steps and the
+        other exceptions: a Store install's log files and board pictures, and backups of an iPad or
+        iPhone.
       </p>
       <p>
         <strong>Aggregated and anonymized data.</strong> DayFrame creates no aggregated, anonymized
-        or derived data set from Google user data. The only copy is the local one on your computer.
+        or derived data set from Google user data. The only copies are the ones on your device
+        described on this page, any file you save from DayFrame yourself, and, on an iPad or iPhone,
+        any backup of the device.
       </p>
       <p>
         <strong>AI and machine learning.</strong> DayFrame does not use Google user data to develop,
@@ -440,15 +534,21 @@
     <section>
       <h2>Remote Content Is Not Trusted</h2>
       <p>
-        Mail, posts and feed articles are shown in an isolated sandbox with scripts disabled and
-        remote images blocked, so a message cannot run code or quietly load a tracking pixel. If an
+        Mail and feed articles are shown in an isolated sandbox with scripts disabled and remote
+        images blocked, so a message cannot run code or quietly load a tracking pixel. If an
         item contains blocked content, DayFrame says so and lets you allow it for that one item.
-        Allowing images lasts for the rest of the app session and is never written to disk; allowing
-        scripts lasts only while you are looking at that item. Neither choice is ever remembered for
-        a sender, a feed or a domain.
+        Allowing images lasts for the rest of the app session, and that permission is never written to
+        disk, though the web view can keep a copy of a picture it loaded (see &ldquo;What Stays on
+        Your Computer&rdquo;). Allowing scripts lasts only while you are looking at that item. Neither
+        choice is ever remembered for a sender, a feed or a domain. Space Launch pictures follow your
+        own setting, which can be to always show them.
       </p>
       <p>
-        Mastodon posts are the exception. Your Mastodon server already cleans every post, including
+        Bluesky posts are also shown with scripts disabled, but their pictures, like Bluesky profile
+        pictures, load from Bluesky's own image server (<code>cdn.bsky.app</code>) without asking.
+      </p>
+      <p>
+        Mastodon posts are another exception. Your Mastodon server already cleans every post, including
         ones from other servers, before DayFrame receives it, so DayFrame shows that cleaned post as
         your server formatted it and loads its avatars, attachments and link previews without
         asking. Those images normally come from your own server's media host; sensitive attachments
@@ -457,7 +557,7 @@
     </section>
 
     <section>
-      <h2>Deleting Your Data and Revoking Access</h2>
+      <h2 id="deleting-your-data">Deleting Your Data and Revoking Access</h2>
       <p>
         Do these in order: <strong>disconnect first, then uninstall or delete.</strong>
         Disconnecting inside DayFrame is what revokes DayFrame's access at the provider, where the
@@ -468,23 +568,55 @@
         <li>
           <strong>Delete everything DayFrame holds &mdash; Microsoft Store install:</strong>
           disconnect each account (below), then uninstall DayFrame from Windows <strong>Settings
-          &rarr; Apps</strong>. Everything a Store install stores &mdash; the encrypted content
-          database, its key, your access tokens and your settings &mdash; lives in the package's own
-          data folders, and Windows removes them with the package. Deleting a <code>DayFrame</code>
-          folder in <code>%LOCALAPPDATA%</code> does <strong>not</strong> delete a Store install's
-          data.
+          &rarr; Apps</strong>. A Store install keeps the encrypted content database, its key, your
+          access tokens and your settings in the package's own data folders, and Windows removes them
+          with the package. Deleting a <code>DayFrame</code> folder in <code>%LOCALAPPDATA%</code>
+          does <strong>not</strong> delete a Store install's data. Log and crash files and board
+          pictures may be an exception: we have not confirmed where Windows keeps them for a Store
+          install. So look for
+          <code>%LOCALAPPDATA%\DayFrame</code> after you uninstall. If it is there and you don't also
+          use a zip install, delete it too. If the Store version brought over your data from a zip
+          install, that install's own folders (next item) stay until you delete them.
+          <strong>Retire the zip version</strong> removes the sign-ins stored there, not the folders.
+          Also delete <code>DayFrame_splitter.log</code> in <code>%TEMP%</code>.
         </li>
         <li>
           <strong>Delete everything DayFrame holds &mdash; zip install:</strong> disconnect each
           account, close DayFrame, then delete <strong>two</strong> folders:
-          <code>%LOCALAPPDATA%\DayFrame</code> (the encrypted content database) and
-          <code>%LOCALAPPDATA%\&lt;your user name&gt;\com.csharpfritz.dayframe</code> (Windows'
-          secure storage for the database key and your access tokens, plus your preferences).
-          Deleting only the first folder leaves your access tokens on disk.
+          <code>%LOCALAPPDATA%\DayFrame</code> (the encrypted content database, board pictures, logs
+          and crash files) and <code>%LOCALAPPDATA%\User Name\com.csharpfritz.dayframe</code>
+          (Windows' secure storage for the database key and your access tokens, plus your
+          preferences). The second one is inside a folder that is really called &ldquo;User
+          Name&rdquo;, not one with your own name. Deleting only the first folder leaves your access
+          tokens on disk. Then delete DayFrame's program folder, the one holding
+          <code>DayFrame.exe</code>; the web view normally keeps its cache there, in
+          <code>DayFrame.exe.WebView2</code>. If you unzipped DayFrame into a folder that holds other
+          things, such as Downloads, delete only DayFrame's files and that cache folder, not the whole
+          folder. If you have unzipped more than one version, do this for each. Also delete
+          <code>DayFrame_splitter.log</code> in <code>%TEMP%</code>.
         </li>
-        <li>Your <strong>Notes vault</strong> is your own folder and neither step touches it.</li>
+        <li>
+          <strong>Delete everything DayFrame holds &mdash; iPad and iPhone:</strong> disconnect each
+          account, then delete the app, which removes its storage from the device. (Offloading the app
+          instead keeps its data.) It is not removed from backups; to remove it there, delete the
+          backup. Disconnecting first matters here: your sign-in credentials are in the device's
+          keychain, and iOS can keep an app's keychain entries after the app is deleted.
+        </li>
+        <li>
+          Your <strong>Notes vault</strong> is a folder of your own files. If you have not chosen one,
+          DayFrame makes a folder called <strong>DayFrame Notes</strong> in your Documents the first
+          time you open Notes or save a note to it. On Windows none of these steps touches your notes,
+          unless the folder is inside one of the folders above. On an iPad or iPhone, that
+          <strong>DayFrame Notes</strong> folder is inside DayFrame's own storage, so
+          <strong>deleting the app deletes those notes</strong>: DayFrame on iPad and iPhone has no way to
+          export them, so copy the text of any note you want to keep into another app first. A folder you picked elsewhere in Files is not touched.
+        </li>
       </ul>
-      <p><strong>Disconnecting an account.</strong> Each Disconnect clears some things and leaves others:</p>
+      <p>
+        <strong>Disconnecting an account.</strong> Each Disconnect clears some things and leaves
+        others. This is what each one clears; <a href="#what-stays">What Stays After You Disconnect an
+        Account</a> covers the rest:
+      </p>
       <ul>
         <li>
           <strong>Google</strong> &mdash; in <strong>Settings &rarr; Shared Providers</strong>,
@@ -496,14 +628,15 @@
         </li>
         <li>
           <strong>Microsoft</strong> &mdash; in <strong>Settings &rarr; Shared Providers</strong>,
-          Disconnect under Microsoft 365 deletes the stored credentials and the connection.
+          Disconnect under Microsoft 365 deletes the stored credentials, the connection, and the
+          cached mail, calendar and contacts.
           Microsoft offers no way for an app like DayFrame to revoke its own access, so the page
           then links to the two places you remove it yourself (below).
         </li>
         <li>
           <strong>GitHub</strong> &mdash; Disconnect on the GitHub settings page deletes the stored
-          token, every cached issue, pull request and comment, and the tile's content; connecting a
-          different GitHub account does the same. It does not revoke the token at GitHub, which
+          token and every cached issue, pull request and comment, and empties the GitHub tile;
+          connecting a different GitHub account does the same. It does not revoke the token at GitHub, which
           requires a client secret DayFrame does not hold, so the settings page tells you GitHub
           still lists DayFrame as authorized and links to where you remove it.
         </li>
@@ -520,8 +653,8 @@
         </li>
         <li>
           <strong>Twitch</strong> &mdash; Disconnect revokes the token at Twitch, deletes the stored
-          token and the connection, and deletes every cached Twitch item (stream state, viewer
-          samples, schedule and followed channels).
+          token and the connection, and deletes the cached stream state, viewer samples, schedule and
+          followed channels.
         </li>
         <li>
           <strong>Asana</strong> &mdash; Disconnect deletes the stored personal access token and the
@@ -529,9 +662,32 @@
           at Asana until you delete it there.
         </li>
         <li>
+          <strong>Trips</strong> &mdash; Disconnect in Trips settings deletes the stored TripIt feed
+          address and the trips read from it. The address stays valid until you reset the feed in
+          TripIt.
+        </li>
+        <li>
           <strong>Yahoo, AOL and other IMAP accounts</strong> &mdash; <strong>Remove</strong> on that
           account in <strong>Settings &rarr; Email</strong> deletes its stored password and the
           cached mail. The app password stays valid at the provider until you delete it there.
+        </li>
+        <li>
+          <strong>Calendar and contacts servers (CalDAV and CardDAV)</strong> have no Disconnect of
+          their own. They sign in with one of the password accounts above, so <strong>Remove</strong>
+          on that account also deletes any separate password you gave the calendar or contacts server,
+          and DayFrame stops reading from it. <strong>It does not delete the events and contacts
+          already saved from that server.</strong> To delete those, choose another source:
+          <ul>
+            <li>
+              Events: in Calendar settings, choose Google Calendar, then <strong>Read calendars from
+              Google</strong>. This works even if no Google account is connected.
+            </li>
+            <li>
+              Contacts: in Contacts settings, choose <strong>This device only</strong>, then
+              <strong>Keep contacts on this device</strong>. Contacts you had already kept on this
+              device are not affected.
+            </li>
+          </ul>
         </li>
       </ul>
       <p>
@@ -561,8 +717,140 @@
         </li>
       </ul>
       <p>
-        Revoking access at the provider stops DayFrame fetching anything new; uninstalling, or
-        deleting the local folders, removes what it already fetched.
+        Revoking access at the provider stops DayFrame fetching anything new; the steps at the top of
+        this section remove what it already fetched.
+      </p>
+    </section>
+
+    <section>
+      <h2 id="what-stays">What Stays After You Disconnect an Account</h2>
+      <p>
+        Disconnecting or removing an account deletes the copies of its mail, events, contacts and
+        other items that DayFrame keeps so it can show them, with one exception: events and contacts
+        saved from a calendar or contacts server stay until you choose another source, as described
+        above.
+      </p>
+      <p>
+        Two things can bring some of the deleted copies back. If DayFrame is fetching from that
+        account at that very moment, it can save part of what it had fetched after the copies were
+        deleted; letting a sync finish before you disconnect makes that unlikely. And if the power
+        fails within moments of the disconnect, deleted copies can return at the next start. For an
+        account under Shared Providers, connecting and disconnecting it again deletes them.
+      </p>
+      <p>
+        Disconnecting does not delete the following. All of it is on your device, and none of it is
+        sent to us. Most of it is in the encrypted database; the settings, log and crash files,
+        cached pictures, pictures you added to a board and files you saved are not encrypted by
+        DayFrame.
+      </p>
+      <p><strong>What you made or chose yourself:</strong></p>
+      <ul>
+        <li>
+          <strong>A task you made from an email or a GitHub item</strong> keeps its title, which
+          starts as the subject or title of that item, and a link with the identifiers DayFrame needs
+          to find the item again. The link to an email keeps the subject too, so the subject stays
+          even if you rename the task. The task does not keep the text of the message. It stays until
+          you delete the task.
+        </li>
+        <li>
+          <strong>An email you pinned to the top of a folder, or left open in a tab</strong>, can stay
+          remembered by its identifiers only (which account, folder and message), without its subject
+          or text.
+        </li>
+        <li>
+          <strong>Something you pinned to the tile rail</strong> keeps its name or title until you
+          unpin it: a mail folder's name, a contact's name or an Asana task's title, for example.
+        </li>
+        <li>
+          <strong>In Contacts</strong>, a photo you saved to a contact, the names and email addresses
+          of the people you put in a group, and the accounts you linked to a person stay.
+        </li>
+        <li>
+          <strong>Your boards, your own tasks and most of your choices</strong>, such as which
+          calendars to show, stay. That includes tasks you imported from an account. Disconnecting
+          Asana does forget the projects you chose to watch.
+        </li>
+      </ul>
+      <p>
+        <strong>What a tile last showed.</strong> So that tiles are not blank when DayFrame starts, it
+        saves the text each tile last showed. For Email that is up to five unread subjects with their
+        senders, for the Email tile and for each mail folder you pinned. Other tiles save what they
+        show in the same way: the titles of events, tasks, issues or trips, for example, or the names
+        and text of posts. That text can stay in the encrypted database after you unpin the tile or
+        disconnect the account. A tile that is still on the rail replaces its text the next time it
+        updates; the text of a tile you unpinned stays.
+      </p>
+      <p>
+        <strong>Some settings.</strong> The settings keep your email signature, the last mail folder
+        you had open and which accounts you collapsed in the list, and the address of a calendar or
+        contacts server with the account it uses. Disconnecting removes the account from the list of
+        accounts, but for a Yahoo, AOL or other IMAP account these other settings can still spell out
+        its email address.
+      </p>
+      <p id="log-files">
+        <strong>Log and crash files.</strong> They can name accounts and feeds, as described under
+        &ldquo;There Is No DayFrame Server&rdquo;. The seven newest log files stay, however old they
+        are. A crash file is deleted when DayFrame starts once it is more than 30 days old. To remove
+        them sooner:
+      </p>
+      <ul>
+        <li>
+          <strong>Windows, from the Microsoft Store:</strong> close DayFrame and look for the
+          <code>logs</code> and <code>crashes</code> folders in <code>%LOCALAPPDATA%\DayFrame</code>,
+          and delete them. We have not confirmed that Windows keeps them there for a Store install; if
+          you don't find them, they are in the package's own data.
+        </li>
+        <li>
+          <strong>Windows, from the zip:</strong> close DayFrame and delete the same two folders in
+          <code>%LOCALAPPDATA%\DayFrame</code>.
+        </li>
+        <li>
+          <strong>iPad and iPhone:</strong> they are in the app's own storage, which you can't open.
+          Deleting the app removes them from the device, along with everything else DayFrame holds
+          there, including any notes kept in its own storage.
+        </li>
+      </ul>
+      <p>
+        <strong>Pictures the web view kept.</strong> Pictures you allowed in a message, pictures from
+        posts, and other pictures loaded from the internet can stay in the web view's cache. DayFrame
+        does not clear it, even when you disconnect.
+      </p>
+      <p><strong>Files you saved or exported</strong> stay where you put them.</p>
+      <p>
+        <strong>A database DayFrame could not open.</strong> If DayFrame starts and its database can't
+        be opened with the key on this device, for example because that key was lost, it starts a new,
+        empty database and keeps the old one beside it under another name. It does this so that your
+        own tasks, contacts and boards are not destroyed. The old file is still encrypted, and
+        DayFrame no longer reads it. But it can hold cached mail, events and contacts from the
+        accounts that were connected at the time, and <strong>disconnecting an account does not remove
+        it.</strong> DayFrame never deletes it, and does not currently tell you that it is there. To
+        look for one and delete it:
+      </p>
+      <ul>
+        <li>
+          <strong>Windows, from the Microsoft Store:</strong> close DayFrame and open
+          <code>%LOCALAPPDATA%\Packages\&lt;package family name&gt;\LocalState</code>. Delete every
+          file whose name starts with <code>dayframe.vault.unreadable-</code>. The rest of the name is
+          the date and time it was put aside; there can be up to three files for each one, two of them
+          ending in <code>-wal</code> and <code>-shm</code>. If you brought your data over from a zip
+          install, also look for files whose name starts with
+          <code>dayframe.vault.before-import-</code>: that is the database the Store version had
+          before the import, kept in the same way.
+        </li>
+        <li>
+          <strong>Windows, from the zip:</strong> the same <code>dayframe.vault.unreadable-</code>
+          files, in <code>%LOCALAPPDATA%\DayFrame</code>.
+        </li>
+        <li>
+          <strong>iPad and iPhone:</strong> the file is in the app's own storage, which you can't
+          open. Deleting the app removes it from the device, together with the database in use and
+          everything in it, and any notes kept in DayFrame's own storage. A backup made while the file was there can still hold it.
+        </li>
+      </ul>
+      <p>
+        Do not delete <code>dayframe.vault</code> itself, or <code>dayframe.vault-wal</code> and
+        <code>dayframe.vault-shm</code>, unless you want to delete everything: those are the database
+        in use. Once you delete a kept file, nothing in it can be recovered.
       </p>
     </section>
 
@@ -572,6 +860,7 @@
         DayFrame does not collect your notes, tasks, email, calendar, contacts, messages, workspace
         layouts or any other content, and it collects no analytics, behavioral tracking data or
         usage telemetry. DayFrame does not maintain a centralized database containing user content.
+        Apple's TestFlight does give us some information about test builds, as the Overview describes.
       </p>
       <p>
         Because none of it reaches DayFrame, DayFrame does not sell, rent, share, or disclose user
