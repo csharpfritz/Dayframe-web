@@ -533,16 +533,21 @@
     <section>
       <h2>Remote Content Is Not Trusted</h2>
       <p>
-        Mail, posts and feed articles are shown in an isolated sandbox with scripts disabled and
-        remote images blocked, so a message cannot run code or quietly load a tracking pixel. If an
+        Mail and feed articles are shown in an isolated sandbox with scripts disabled and remote
+        images blocked, so a message cannot run code or quietly load a tracking pixel. If an
         item contains blocked content, DayFrame says so and lets you allow it for that one item.
         Allowing images lasts for the rest of the app session, and that permission is never written to
         disk, though the web view can keep a copy of a picture it loaded (see &ldquo;What Stays on
         Your Computer&rdquo;). Allowing scripts lasts only while you are looking at that item. Neither
-        choice is ever remembered for a sender, a feed or a domain.
+        choice is ever remembered for a sender, a feed or a domain. Space Launch pictures follow your
+        own setting, which can be to always show them.
       </p>
       <p>
-        Mastodon posts are the exception. Your Mastodon server already cleans every post, including
+        Bluesky posts are also shown with scripts disabled, but their pictures, like Bluesky profile
+        pictures, load from Bluesky's own image server (<code>cdn.bsky.app</code>) without asking.
+      </p>
+      <p>
+        Mastodon posts are another exception. Your Mastodon server already cleans every post, including
         ones from other servers, before DayFrame receives it, so DayFrame shows that cleaned post as
         your server formatted it and loads its avatars, attachments and link previews without
         asking. Those images normally come from your own server's media host; sensitive attachments
