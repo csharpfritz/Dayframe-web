@@ -782,6 +782,11 @@ ms-store-badge::part(img):focus-visible {
   color: var(--text);
 }
 
+/* Links within the page stop below the sticky header instead of behind it. */
+.legal [id] {
+  scroll-margin-top: 90px;
+}
+
 .legal a {
   color: var(--tile-blue-light);
 }
