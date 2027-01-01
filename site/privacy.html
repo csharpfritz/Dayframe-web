@@ -39,7 +39,7 @@
     <a class="back-link" href="index.html">&larr; Back to DayFrame</a>
 
     <h1>Privacy Policy</h1>
-    <p class="updated"><strong>Last Updated:</strong> December 24, 2026</p>
+    <p class="updated"><strong>Last Updated:</strong> December 31, 2026</p>
 
     <section>
       <h2>Overview</h2>
@@ -55,6 +55,10 @@
         reports and basic usage information about the test build, along with any feedback or
         screenshot you choose to send, under Apple's own terms. DayFrame itself still sends us
         nothing.
+      </p>
+      <p>
+        This page describes DayFrame 1.0 Preview 9. Earlier versions differ in places, such as what
+        their log files hold and what a disconnect deletes; updating gives you what is described here.
       </p>
     </section>
 
@@ -72,6 +76,11 @@
         DayFrame talks only to the services, feeds and places you choose to add, straight from your
         computer, and it only changes something there, like sending an email or publishing a post,
         when you ask it to.
+      </p>
+      <p>
+        The <a href="#assistant">Assistant</a> works with an AI service that you choose. It is off until
+        you turn it on and set that service up yourself, and it can't read your mail, contacts,
+        calendar or tasks.
       </p>
       <p>
         You can disconnect any account or remove DayFrame whenever you like. Disconnecting an account
@@ -102,7 +111,7 @@
         </li>
         <li>
           <strong>A log</strong> of what the app did. A new file starts each day, or sooner if one
-          grows large, and the seven newest are kept, however old they are.
+          grows large. The seven newest are kept, and none for more than 14 days.
         </li>
       </ul>
       <p>
@@ -112,28 +121,25 @@
         storage, so a backup of the device can include them. DayFrame never uploads them.
       </p>
       <p>
-        DayFrame also adds timings and errors from drawing its tile rail to a small file,
-        <code>DayFrame_splitter.log</code>, in your system's temporary folder (<code>%TEMP%</code> on
-        Windows). It is not encrypted and never uploaded, and you can delete it at any time.
-      </p>
-      <p>
-        <strong>Log and crash files are plain text, not encrypted</strong>, and can hold some details of your
-        accounts and of what you did:
+        <strong>Log and crash files are plain text, not encrypted</strong>, but DayFrame filters what it
+        writes there. It leaves out the part of a web address after the site's name, email addresses,
+        account identifiers, sign-in secrets and most file paths, often with a short code in their
+        place. The filter can't recognize everything. A file can still hold:
       </p>
       <ul>
-        <li>the addresses of the feeds you follow, and up to 500 characters of what a failed feed sent back;</li>
-        <li>account email addresses, mail folder names and calendar identifiers;</li>
-        <li>the names of GitHub repositories;</li>
-        <li>the identifiers of Bluesky posts and accounts, which show what you liked and whom you followed;</li>
-        <li>the names of searches you saved;</li>
-        <li>the names and paths of files and folders, such as a note's. On Windows a path often contains your Windows user name;</li>
-        <li>the text of an error a provider sent back.</li>
+        <li>the names of sites and servers DayFrame contacted, such as the site of a feed you follow;</li>
+        <li>
+          something that looks like ordinary words, such as a person's name, a search, a repository or
+          a folder, when the text of an error quotes it.
+        </li>
       </ul>
       <p>
-        A private feed's address usually contains the key that opens it, so if you follow one, treat
-        a log like a password, and read a file before you send it to anyone. DayFrame does not set
-        out to write the subjects or text of your messages there. Disconnecting an account does not
-        remove these files. You can <a href="#log-files">delete them yourself</a> at any time.
+        So read a file before you send it to anyone. The codes are made with a random key in a file
+        called <code>log-code.key</code>, next to the <code>logs</code> folder; don't send that file
+        along. DayFrame does not set out to write the subjects or text of your messages in these files.
+        Log and crash files from before this filter are deleted when DayFrame starts. Disconnecting an
+        account does not remove the files. You can <a href="#log-files">delete them yourself</a> at any
+        time.
       </p>
     </section>
 
@@ -159,15 +165,92 @@
           in.
         </li>
         <li>
+          <strong>Your Bluesky app password</strong> is stored, in that same secure storage, only if you
+          turn on <strong>Keep me signed in</strong> in Bluesky's settings; it is off by default.
+          DayFrame uses it only to sign in again when Bluesky has ended your session. It is deleted when
+          you turn the setting off, disconnect, connect again without it, or when Bluesky refuses it.
+          Your main Bluesky password is never stored.
+        </li>
+        <li>
+          <strong>The Assistant's keys</strong>, if you set the Assistant up, are in that secure storage
+          too, one for each AI service you save one for. A key is kept with the address it was given
+          for, is sent to no other, and is deleted when you change that address or choose
+          <strong>Remove key</strong>. Which service you chose, its address and its model are ordinary
+          settings, not encrypted.
+        </li>
+        <li>
           <strong>Contacts you keep on this device only</strong>, with no account connected, live in
           that same encrypted database. DayFrame never sends them anywhere.
         </li>
         <li>
-          <strong>Your tasks, boards and contact groups</strong> live in that same encrypted
-          database, and DayFrame never sends them anywhere. Disconnecting an account does not delete
+          <strong>Your tasks, goals, boards, contact groups, alarms and focus timer</strong> live in that
+          same encrypted database, and DayFrame never sends them to us or to any account. Disconnecting an account does not delete
           them, even where they repeat something from that account; deleting DayFrame's data does
           (see below). Pictures you add to a board are kept as ordinary files, not encrypted, in
           DayFrame's own folder.
+        </li>
+        <li>
+          <strong>Finding something for a goal</strong> searches what is already on your computer. The
+          words you type go to a service on the internet only when you select <strong>Search these
+          too</strong>, and only to the services named beside that button.
+        </li>
+        <li>
+          <strong>Suggestions from your mail.</strong> When you open a message, and Tasks is on, DayFrame
+          checks its sender, subject, date and text for signs of a bill, a subscription about to renew
+          or a trial about to end, so it can offer to make a task of it. This happens on your computer,
+          with fixed rules, and nothing about the message is sent anywhere. A task is made only when you
+          press the button. It holds the sender's name, the due date and a link back to the message with
+          its subject; for a renewal or a trial, its notes also hold the date and the amount. So that the
+          same suggestion does not come back, DayFrame keeps a one-way fingerprint of each message you
+          answered, and for a renewal or a trial one of the sender and the date, in the encrypted
+          database. It deletes them when you remove or disconnect the mail account, or connect it again.
+        </li>
+        <li>
+          <strong>Follow-up dates and snoozes.</strong> A follow-up date you add to a flagged message is
+          not sent to your mail provider. DayFrame keeps it in the encrypted database, with a one-way
+          hash that recognizes the message. While Tasks is on, the date makes a task on your device
+          instead, with the message's subject and a link to it. Snoozing is not sent either: DayFrame
+          keeps when the message comes back, with its subject and sender, until it is back and you open
+          it, or you bring it back early or delete it. Disconnecting or removing the account deletes
+          these dates and snoozes, but not the task, which is yours. They are also deleted if somebody
+          else signs in to Google or Microsoft without disconnecting first; to notice that, DayFrame
+          keeps a one-way hash of the address that was signed in with its settings, until you
+          disconnect.
+        </li>
+        <li>
+          <strong>Sent messages you wait for a reply to.</strong> When you choose <strong>Waiting for a
+          reply</strong> on a message you sent, DayFrame keeps its subject, the names and email addresses
+          of its recipients, its dates, the ids of the message and its conversation, and your own address
+          for that account, in the encrypted database. They stay until a synced message looks like a
+          reply, you stop waiting, or you disconnect or remove the account. If you turn on <strong>Ask
+          about sent messages nobody has answered</strong> in Email settings (off by default), DayFrame
+          notes the same things about the messages you send from then on. It deletes such a note after
+          about two weeks, the next time DayFrame is open and checks your mail, and all of them when you
+          turn the question off. While you use either one, DayFrame also keeps the other addresses it saw
+          you send from. All of this is worked out on your computer from mail DayFrame has synced anyway.
+          It fetches nothing more for it and sends nothing anywhere.
+        </li>
+        <li>
+          <strong>Messages you send later.</strong> When you choose a time for a message to go out,
+          DayFrame keeps the whole message in the encrypted database until then: its text, subject,
+          recipients and attached files, with the time and the account it goes from. DayFrame sends it
+          itself, through that account, while it is open; nobody gets it before that. It is deleted once
+          it is sent, or when you delete it. A message that could not be sent, or that DayFrame cannot be
+          sure was sent, stays until you send or delete it.
+        </li>
+        <li>
+          <strong>What you put off until tomorrow.</strong> When you choose <strong>Not today</strong> in
+          the Ops center, DayFrame keeps a link to that item in the encrypted database, and deletes it
+          the next time it is open after that day. The link has no title in it, but one to a mail message
+          names the account, which for an IMAP account is your address.
+        </li>
+        <li>
+          <strong>Which servers DayFrame contacted.</strong> DayFrame counts, for each day, which servers
+          it contacted, for which module, how many times and when it last did. It does not write down the
+          address of a page, or anything you read or send. A server's name can still say something about
+          you, such as a site whose feed you follow. The list is in the encrypted database, is kept for
+          30 days and is not sent anywhere. You can see and clear it under <strong>Settings &rarr;
+          Network</strong>.
         </li>
         <li>
           <strong>Contact photos you save in DayFrame</strong> are also kept in that database, so
@@ -179,6 +262,8 @@
           you have not chosen one. To list and link your notes quickly, DayFrame keeps their
           names, links, the lines those links are on and the first couple of hundred characters of each
           in its encrypted database.
+          If what you typed can't be saved to a note, DayFrame keeps it in a copy beside the note, or in
+          that database until it can write one.
           It sends none of it anywhere.
         </li>
         <li>
@@ -194,12 +279,26 @@
           <strong>Pictures from messages and posts, and other pictures loaded from the
           internet</strong>, such as profile and article pictures, can be kept, unencrypted, in the
           cache of the web view your system provides and DayFrame uses to show its pages, like the
-          cache of a web browser. That includes pictures you allowed in a message. DayFrame does not
-          clear that cache.
+          cache of a web browser. That includes pictures you allowed in a message. DayFrame
+          deletes them when you disconnect an account, and when it next starts after a session in which
+          you allowed any.
         </li>
         <li>
-          <strong>Files you save or export</strong> from DayFrame, such as an attachment or your
-          tasks, are ordinary files where you put them, and are not encrypted by DayFrame.
+          <strong>Windows notifications</strong> are off until you turn them on. By default a
+          notification names only the part of DayFrame it comes from, such as Calendar, and says
+          something general: that an event or a flight is coming up, that it's time to leave, or that a
+          message you wanted sent later was not sent. If you also turn on <strong>Show details</strong>,
+          it can show an event's title, time and place, a task's title (which can come from the subject
+          of an email), the subject of a message that was not sent, an alarm's name and time, a flight's
+          name, departure time, terminal and gate, or a transit stop with its line, departure time and
+          destination. Other people may see that, for example on your lock screen. Windows keeps
+          notifications in its own list, outside DayFrame's encrypted database, until they are cleared
+          there or DayFrame takes them away. DayFrame does that when you turn off notifications, their
+          details or that module's notifications.
+        </li>
+        <li>
+          <strong>Files you save or export</strong> from DayFrame, such as an attachment, your
+          tasks or your goals, are ordinary files where you put them, and are not encrypted by DayFrame.
         </li>
       </ul>
       <p>
@@ -220,14 +319,17 @@
         DayFrame. Today those actions are:
       </p>
       <ul>
-        <li><strong>Email</strong> sends the messages you write, and moves, archives, deletes and marks messages read or unread when you do. An attachment is downloaded only when you save it or forward its message, and a saved file is opened only after you confirm.</li>
-        <li><strong>Calendar</strong> creates, edits and deletes the events you create, edit and delete, including the guests you add or remove. Your calendar service may email those guests: with Google you choose whether it does, Microsoft always does, and another calendar server decides for itself.</li>
+        <li><strong>Email</strong> sends the messages you write, and moves, archives, deletes, flags and marks messages read or unread when you do. A flag is your mail provider's own (Gmail's star, Outlook's flag), so your other mail apps show it. For an account on an IMAP server, a copy of what you send is saved in its Sent folder. An attachment is downloaded only when you save it or forward its message, and a saved file is opened only after you confirm.</li>
+        <li><strong>Calendar</strong> creates, edits and deletes the events you create, import, edit and delete, including the guests you add or remove. Your calendar service may email those guests: with Google you choose whether it does, Microsoft always does, and another calendar server decides for itself.</li>
         <li><strong>Contacts</strong> creates, edits and deletes the contacts you create, edit and delete. In Google or Microsoft contacts, linking someone's social or GitHub account also saves that profile's address on the contact, and a profile picture is saved as the contact's photo when you choose to use it.</li>
         <li><strong>Mastodon</strong> publishes the posts and replies you write, to the audience you choose for each (including only the people it mentions), with any pictures you attach; favorites, bookmarks and boosts a post, and undoes each, when you click to; deletes a post of your own when you confirm; follows, unfollows, mutes and unmutes an account from its profile when you click to; and sends a report about a post or an account to your server's moderators only when you confirm it.</li>
-        <li><strong>Bluesky</strong> publishes the posts, replies and quotes you write, with any pictures you attach; likes and reposts a post, and undoes either, when you click to; deletes a post of your own when you confirm; follows, unfollows, mutes and unmutes an account from its profile when you click to; sends a report about a post or an account to Bluesky's moderation service only when you confirm it; and tells Bluesky your notifications have been seen when you mark them all as read.</li>
+        <li><strong>Bluesky</strong> publishes the posts, replies and quotes you write, with any pictures you attach; likes and reposts a post, and undoes either, when you click to; deletes a post of your own when you confirm; follows, unfollows, mutes and unmutes an account from its profile when you click to; creates, renames and deletes your own lists when you do; sends a report about a post or an account to Bluesky's moderation service only when you confirm it; and tells Bluesky your notifications have been seen when you mark them all as read.</li>
         <li><strong>Asana</strong> completes and reopens tasks, changes due dates, adds comments and adds tasks, and, if you click Undo right after adding a comment or task, deletes it again.</li>
       </ul>
-      <p>Every other module only reads. DayFrame talks to:</p>
+      <p>
+        Every other module only reads. Before DayFrame publishes a picture you attach to a Bluesky or
+        Mastodon post, it removes the location and camera details from it. DayFrame talks to:
+      </p>
       <ul>
         <li>
           <strong>Google</strong> (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>,
@@ -261,7 +363,8 @@
           work or school Microsoft 365 account, and keeping that sign-in current. DayFrame asks for
           your name, email address and organization (tenant), and for permission to read and send
           your mail and to read and change your calendar and contacts. Email reads your Outlook mail
-          folders and messages, marks them read, moves, archives and deletes them, and sends mail
+          folders and messages, marks them read, flags,
+          moves, archives and deletes them, and sends mail
           from that account through Microsoft Graph. Contacts reads and changes your contacts, and
           reads their photos, through Microsoft Graph when you choose that account in Contacts
           settings. Calendar reads and changes your calendars and events through Microsoft Graph
@@ -290,15 +393,34 @@
         <li>
           <strong>Twitch</strong> (<code>id.twitch.tv</code>, <code>api.twitch.tv</code>) &mdash;
           sign-in, and your own channel's live state, title, category, viewer count, follower and
-          subscriber totals and schedule, and which channels you follow are live. DayFrame asks to
+          subscriber totals and schedule, which channels you follow are live, and the clips viewers made
+          of your channel in the last 30 days: each clip's title, who made it, its views, length, date,
+          link and the address of its picture. DayFrame asks to
           read your follows (<code>user:read:follows</code>), your follower count
           (<code>moderator:read:followers</code>) and your subscriber count
           (<code>channel:read:subscriptions</code>), and nothing else: it can't post, chat or change
-          your channel. Your own profile picture is the one image it loads, unless you turn on
-          <strong>Show stream pictures</strong> in Twitch settings (off by default). DayFrame then
-          downloads screenshots of the live channels you follow from Twitch's image server
-          (<code>static-cdn.jtvnw.net</code>), about every five minutes while the Live now tile is
-          pinned or a board is showing them as a carousel. They are never written to disk.
+          your channel.
+          <ul>
+            <li>
+              <strong>Clips.</strong> DayFrame removes a clip's details at the first Twitch check after
+              the clip is more than 30 days old. If you set <strong>Your channel on the Twitch
+              page</strong> to <strong>Hide</strong>, it stops asking for clips and deletes the ones it
+              has.
+            </li>
+            <li>
+              <strong>Pictures.</strong> Your own profile picture is the one image DayFrame loads, unless
+              you turn on one of two settings, both off by default. <strong>Show stream pictures</strong>
+              downloads screenshots of live channels from Twitch's image server
+              (<code>static-cdn.jtvnw.net</code>): those you follow, about every five minutes while they
+              are on screen on the Twitch page, the Live now tile is pinned or a board is showing them as
+              a carousel, and your own while the Twitch page shows you live. <strong>Show clip
+              pictures</strong> downloads the pictures of your clips from that server,
+              <code>clips-media-assets.twitch.tv</code> and <code>clips-media-assets2.twitch.tv</code> as
+              they come on screen. Those servers see your IP address and which pictures were asked for.
+              DayFrame keeps both kinds in memory only. Each setting stays on until you turn it off, also
+              after you disconnect or connect another account.
+            </li>
+          </ul>
         </li>
         <li>
           <strong>The Mastodon server you sign in to</strong> &mdash; registering DayFrame as an app
@@ -335,6 +457,29 @@
           question, the Lens API key DayFrame includes (or your own, if you saved one in Help
           settings) and, for a follow-up, the id of the thread you are continuing. Nothing is sent
           until you ask a question.
+        </li>
+        <li>
+          <strong>The AI service you choose for the Assistant</strong> &mdash; Anthropic
+          (<code>api.anthropic.com</code>), OpenAI (<code>api.openai.com</code>) or Google's Gemini API
+          (<code>generativelanguage.googleapis.com</code>). DayFrame contacts only the one you choose,
+          only after you save your own key for it, and only when you send the Assistant a request; see
+          <a href="#assistant">The Assistant</a> below. With Anthropic and OpenAI the service also
+          searches the web for the request, unless you turn that off. If your Gemini key is on Google's
+          unpaid tier, Google says it may use what you type to improve its products and that people may
+          read it.
+        </li>
+        <li>
+          <strong>Ollama</strong>, which you run yourself (on this computer, unless you enter another
+          address) &mdash; the same, when you choose it for the Assistant. DayFrame also asks it which
+          models are installed when you open the Assistant's settings. A model that runs in Ollama's
+          cloud is marked with the address it runs at: with one of those, Ollama passes your text on to
+          that address.
+        </li>
+        <li>
+          <strong>Any other address you enter for the Assistant</strong> &mdash; the same. Whoever
+          operates that address receives what you send the Assistant, and the key you save for it. Over
+          plain <code>http</code>, which DayFrame allows only on your own computer and home network, the
+          text and the key travel unencrypted.
         </li>
         <li>
           <strong>Transitland</strong> (<code>transit.land</code>) &mdash; finding the city you
@@ -397,6 +542,23 @@
           A zip install never checks for updates.
         </li>
       </ul>
+      <p id="assistant">
+        <strong>The Assistant.</strong> The Assistant is off until you turn it on and choose an AI
+        service yourself; DayFrame comes with no
+        key for these services, and the Assistant sends nothing before that.
+        When you type a request to it, DayFrame sends that service what you typed, today's date and your
+        time zone. When the request needs them, it also sends: the places, coordinates and dates of your
+        upcoming trips; the titles and website names of the feeds you follow; the names of your clocks
+        and sports teams; your theme; the names and sizes of DayFrame's own tiles; whether a calendar is
+        connected; and what looking up a feed, a place, a time zone or a team returned.
+      </p>
+      <p>
+        The Assistant has no way to read your mail, contacts, calendar or tasks, and it is never given
+        anything that came from your Google account. It proposes a plan, and DayFrame carries out only
+        what you approve. DayFrame opens a web address for it before that only if you typed the address
+        or the service's own web search returned it. The service you chose handles what it receives under
+        its own terms, and charges you, not DayFrame.
+      </p>
       <p>
         <strong>Your contacts' posts.</strong> When a contact has a linked Bluesky or Mastodon
         account and you are signed in to that service, DayFrame reads that person's recent posts
@@ -435,9 +597,14 @@
       <ul>
         <li>
           <strong>Read, change and send your Gmail messages</strong> (<code>gmail.modify</code>)
-          &mdash; to display your mail, mark messages read or unread, archive them and move them to
-          Trash when you ask, and send the messages you compose in DayFrame. DayFrame never sends
-          mail you did not write and ask it to send, and never permanently deletes a message.
+          &mdash; to display your mail, mark messages read or unread, star them or remove the star,
+          archive them and move them to Trash when you ask, and send the messages you compose in
+          DayFrame. If you mark a sent message as waiting for a reply, or let DayFrame ask about sent
+          mail with no reply, it also uses the headers of the mail it has synced to tell whether a reply
+          came, on your computer only. DayFrame also checks the messages you open, on your computer, for
+          bills, renewals and trials it can offer to turn into tasks; that sends nothing anywhere.
+          DayFrame never sends mail you did not write and ask it to send, and never permanently deletes a
+          message.
         </li>
         <li>
           <strong>See and change the events on your calendars</strong>
@@ -477,23 +644,23 @@
         <strong>Protection.</strong> Google data travels between Google and your computer over
         HTTPS (TLS), and your messages, events and contacts are kept in the encrypted database. A few
         details are kept outside it and are not encrypted: your Google account's address in
-        DayFrame's settings; that address, mail folder names, calendar identifiers and Google's error
-        text in log and crash files; and pictures you allowed in a message, in the web view's cache.
+        DayFrame's settings; details the log filter does not recognize, in log and crash files; and
+        pictures you allowed in a message, in the web view's cache until DayFrame deletes them.
       </p>
       <p>
         <strong>Retention and deletion.</strong> The local copy is kept for as long as your Google
         account is connected. Disconnecting Google in Settings &rarr; Shared Providers deletes that
         copy, together with the stored credentials, and revokes DayFrame's access at Google. If
-        DayFrame is fetching from Google at that very moment, or the power fails within moments, part
-        of the copy can return; connecting and disconnecting again deletes it.
+        DayFrame is fetching from Google at that very moment, it does not save what arrives afterwards.
       </p>
       <p>
         Some things can stay on your device after you disconnect. What you made or chose from your
         Google data stays until you delete it: a task made from an email keeps the email's subject
         and enough to find the email again, a contact group keeps its members' names and email
-        addresses, and a photo you saved to a contact stays. The text a tile last showed, such as a
-        few unread subjects and senders, can stay in the encrypted database. Log and crash files, a
-        few settings and pictures you allowed in a message can stay, and are not encrypted. And a
+        addresses, a photo you saved to a contact stays, an email or event you added to a goal keeps its
+        title and a link to it in that goal, and a message you were going to send later stays, unsent,
+        until you delete it. Log and crash files and your email signature can stay, and are not
+        encrypted. And a
         database that DayFrame could not open is kept, encrypted, under another name; it can hold
         cached Gmail messages, events and contacts, and disconnecting does not remove it.
         <a href="#what-stays">What Stays After You Disconnect an Account</a> lists all of it and says
@@ -510,14 +677,17 @@
         iPhone.
       </p>
       <p>
-        <strong>Aggregated and anonymized data.</strong> DayFrame creates no aggregated, anonymized
-        or derived data set from Google user data. The only copies are the ones on your device
-        described on this page, any file you save from DayFrame yourself, and, on an iPad or iPhone,
+        <strong>Aggregated and anonymized data.</strong> DayFrame creates no aggregated or
+        anonymized data set from Google user data, and no derived one that leaves your device. The only
+        copies are the ones on your device described on this page, including what DayFrame notes about
+        sent messages you are waiting on, any file you save from DayFrame yourself, and, on an iPad or iPhone,
         any backup of the device.
       </p>
       <p>
         <strong>AI and machine learning.</strong> DayFrame does not use Google user data to develop,
         improve or train any AI or machine-learning model, and does not send it to any AI service.
+        Bills, renewals and trials are recognized by fixed rules on your computer, not by a model. The
+        Assistant is never given anything that came from your Google account.
       </p>
     </section>
 
@@ -562,7 +732,9 @@
         Do these in order: <strong>disconnect first, then uninstall or delete.</strong>
         Disconnecting inside DayFrame is what revokes DayFrame's access at the provider, where the
         provider lets an app do that. Deleting files on your computer removes only what DayFrame
-        already fetched, and leaves the provider's grant live.
+        already fetched, and leaves the provider's grant live. With the zip install, also turn off
+        <strong>Settings &rarr; Notifications</strong> first: Windows keeps the notifications DayFrame
+        has shown, and a registry entry for them, which deleting the folders does not remove.
       </p>
       <ul>
         <li>
@@ -578,7 +750,6 @@
           use a zip install, delete it too. If the Store version brought over your data from a zip
           install, that install's own folders (next item) stay until you delete them.
           <strong>Retire the zip version</strong> removes the sign-ins stored there, not the folders.
-          Also delete <code>DayFrame_splitter.log</code> in <code>%TEMP%</code>.
         </li>
         <li>
           <strong>Delete everything DayFrame holds &mdash; zip install:</strong> disconnect each
@@ -592,8 +763,7 @@
           <code>DayFrame.exe</code>; the web view normally keeps its cache there, in
           <code>DayFrame.exe.WebView2</code>. If you unzipped DayFrame into a folder that holds other
           things, such as Downloads, delete only DayFrame's files and that cache folder, not the whole
-          folder. If you have unzipped more than one version, do this for each. Also delete
-          <code>DayFrame_splitter.log</code> in <code>%TEMP%</code>.
+          folder. If you have unzipped more than one version, do this for each.
         </li>
         <li>
           <strong>Delete everything DayFrame holds &mdash; iPad and iPhone:</strong> disconnect each
@@ -622,14 +792,15 @@
           <strong>Google</strong> &mdash; in <strong>Settings &rarr; Shared Providers</strong>,
           because one Google account serves Email, Calendar and Contacts together. Disconnecting
           revokes DayFrame's access at Google, deletes the stored credentials, and deletes the
-          cached mail, calendar and contacts. If Google cannot be reached, DayFrame still
+          cached mail, calendar and contacts, and the sent messages you were waiting on. If Google cannot
+          be reached, DayFrame still
           disconnects locally and says that the access could not be revoked and where to revoke it
           by hand.
         </li>
         <li>
           <strong>Microsoft</strong> &mdash; in <strong>Settings &rarr; Shared Providers</strong>,
-          Disconnect under Microsoft 365 deletes the stored credentials, the connection, and the
-          cached mail, calendar and contacts.
+          Disconnect under Microsoft 365 deletes the stored credentials, the connection, the
+          cached mail, calendar and contacts, and the sent messages you were waiting on.
           Microsoft offers no way for an app like DayFrame to revoke its own access, so the page
           then links to the two places you remove it yourself (below).
         </li>
@@ -641,8 +812,8 @@
           still lists DayFrame as authorized and links to where you remove it.
         </li>
         <li>
-          <strong>Bluesky</strong> &mdash; Disconnect deletes the stored session and the cached
-          timeline and notifications first, then asks your server to end the session. If your
+          <strong>Bluesky</strong> &mdash; Disconnect deletes the stored session, the app password if you
+          chose to keep it, and the cached timeline and notifications first, then asks your server to end the session. If your
           server cannot be reached it still disconnects locally and says so; revoke the app password
           in your Bluesky settings to be sure.
         </li>
@@ -653,13 +824,18 @@
         </li>
         <li>
           <strong>Twitch</strong> &mdash; Disconnect revokes the token at Twitch, deletes the stored
-          token and the connection, and deletes the cached stream state, viewer samples, schedule and
-          followed channels.
+          token and the connection, and deletes the cached stream state, viewer samples, schedule,
+          followed channels and clips.
         </li>
         <li>
           <strong>Asana</strong> &mdash; Disconnect deletes the stored personal access token and the
           connection, and forgets the watched projects and cached tasks. The token itself stays valid
           at Asana until you delete it there.
+        </li>
+        <li>
+          <strong>The Assistant's AI services</strong> &mdash; <strong>Remove key</strong> in the
+          Assistant's settings deletes the key from your device. It stays valid at the service until you
+          delete it there.
         </li>
         <li>
           <strong>Trips</strong> &mdash; Disconnect in Trips settings deletes the stored TripIt feed
@@ -668,26 +844,16 @@
         </li>
         <li>
           <strong>Yahoo, AOL and other IMAP accounts</strong> &mdash; <strong>Remove</strong> on that
-          account in <strong>Settings &rarr; Email</strong> deletes its stored password and the
-          cached mail. The app password stays valid at the provider until you delete it there.
+          account in <strong>Settings &rarr; Email</strong> deletes its stored password, the
+          cached mail and the sent messages you were waiting on. The app password stays valid at the provider until you delete it there.
         </li>
         <li>
           <strong>Calendar and contacts servers (CalDAV and CardDAV)</strong> have no Disconnect of
           their own. They sign in with one of the password accounts above, so <strong>Remove</strong>
           on that account also deletes any separate password you gave the calendar or contacts server,
-          and DayFrame stops reading from it. <strong>It does not delete the events and contacts
-          already saved from that server.</strong> To delete those, choose another source:
-          <ul>
-            <li>
-              Events: in Calendar settings, choose Google Calendar, then <strong>Read calendars from
-              Google</strong>. This works even if no Google account is connected.
-            </li>
-            <li>
-              Contacts: in Contacts settings, choose <strong>This device only</strong>, then
-              <strong>Keep contacts on this device</strong>. Contacts you had already kept on this
-              device are not affected.
-            </li>
-          </ul>
+          and DayFrame stops reading from it. The events and contacts saved from that server are deleted
+          too. If you removed the account in an earlier version, they are deleted the next time DayFrame
+          starts.
         </li>
       </ul>
       <p>
@@ -726,22 +892,14 @@
       <h2 id="what-stays">What Stays After You Disconnect an Account</h2>
       <p>
         Disconnecting or removing an account deletes the copies of its mail, events, contacts and
-        other items that DayFrame keeps so it can show them, with one exception: events and contacts
-        saved from a calendar or contacts server stay until you choose another source, as described
-        above.
-      </p>
-      <p>
-        Two things can bring some of the deleted copies back. If DayFrame is fetching from that
-        account at that very moment, it can save part of what it had fetched after the copies were
-        deleted; letting a sync finish before you disconnect makes that unlikely. And if the power
-        fails within moments of the disconnect, deleted copies can return at the next start. For an
-        account under Shared Providers, connecting and disconnecting it again deletes them.
+        other items that DayFrame keeps so it can show them, including events and contacts saved from a
+        calendar or contacts server that signs in with that account. If DayFrame is fetching from that
+        account at that very moment, it does not save what arrives afterwards.
       </p>
       <p>
         Disconnecting does not delete the following. All of it is on your device, and none of it is
-        sent to us. Most of it is in the encrypted database; the settings, log and crash files,
-        cached pictures, pictures you added to a board and files you saved are not encrypted by
-        DayFrame.
+        sent to us. Most of it is in the encrypted database; your email signature, log and crash files,
+        pictures you added to a board and files you saved are not encrypted by DayFrame.
       </p>
       <p><strong>What you made or chose yourself:</strong></p>
       <ul>
@@ -758,6 +916,17 @@
           or text.
         </li>
         <li>
+          <strong>An email, event or other item you added to a goal</strong> keeps its title (an email's
+          subject) and a link to it in that goal, also after the item is deleted, until you remove the
+          step or the goal. The title can also be on the Goals tile, unless you turn names off, and is in
+          a goals file you save.
+        </li>
+        <li>
+          <strong>A message you were going to send later</strong> stays, with its text and files, so that
+          what you wrote is not lost. It is not sent, unless the same person connects the account again
+          and says so. Delete it under <strong>Waiting to send</strong> in Email.
+        </li>
+        <li>
           <strong>Something you pinned to the tile rail</strong> keeps its name or title until you
           unpin it: a mail folder's name, a contact's name or an Asana task's title, for example.
         </li>
@@ -766,31 +935,27 @@
           of the people you put in a group, and the accounts you linked to a person stay.
         </li>
         <li>
-          <strong>Your boards, your own tasks and most of your choices</strong>, such as which
+          <strong>Your boards, goals, your own tasks and most of your choices</strong>, such as which
           calendars to show, stay. That includes tasks you imported from an account. Disconnecting
           Asana does forget the projects you chose to watch.
         </li>
       </ul>
       <p>
-        <strong>What a tile last showed.</strong> So that tiles are not blank when DayFrame starts, it
-        saves the text each tile last showed. For Email that is up to five unread subjects with their
-        senders, for the Email tile and for each mail folder you pinned. Other tiles save what they
-        show in the same way: the titles of events, tasks, issues or trips, for example, or the names
-        and text of posts. That text can stay in the encrypted database after you unpin the tile or
-        disconnect the account. A tile that is still on the rail replaces its text the next time it
-        updates; the text of a tile you unpinned stays.
+        <strong>The list of servers DayFrame contacted</strong> can still name that account's server, for
+        up to 30 days. To delete it sooner, choose <strong>Clear list</strong> under <strong>Settings
+        &rarr; Network</strong>.
       </p>
       <p>
-        <strong>Some settings.</strong> The settings keep your email signature, the last mail folder
-        you had open and which accounts you collapsed in the list, and the address of a calendar or
-        contacts server with the account it uses. Disconnecting removes the account from the list of
-        accounts, but for a Yahoo, AOL or other IMAP account these other settings can still spell out
-        its email address.
+        <strong>Your email signature</strong> stays in the settings. If you removed a mail account in an
+        earlier version, and Calendar or Contacts read from a server with it, the settings also still
+        hold that server's address and an account name that spells out the email address, until you choose
+        another source in Calendar or Contacts settings.
       </p>
       <p id="log-files">
-        <strong>Log and crash files.</strong> They can name accounts and feeds, as described under
-        &ldquo;There Is No DayFrame Server&rdquo;. The seven newest log files stay, however old they
-        are. A crash file is deleted when DayFrame starts once it is more than 30 days old. To remove
+        <strong>Log and crash files.</strong> They are filtered, but can still hold
+        some details, as described under &ldquo;There Is No DayFrame Server&rdquo;. DayFrame deletes logs
+        older than 14 days, and all but the seven newest. A crash file is deleted when DayFrame starts
+        once it is more than 30 days old. To remove
         them sooner:
       </p>
       <ul>
@@ -810,11 +975,6 @@
           there, including any notes kept in its own storage.
         </li>
       </ul>
-      <p>
-        <strong>Pictures the web view kept.</strong> Pictures you allowed in a message, pictures from
-        posts, and other pictures loaded from the internet can stay in the web view's cache. DayFrame
-        does not clear it, even when you disconnect.
-      </p>
       <p><strong>Files you saved or exported</strong> stay where you put them.</p>
       <p>
         <strong>A database DayFrame could not open.</strong> If DayFrame starts and its database can't
@@ -823,8 +983,8 @@
         own tasks, contacts and boards are not destroyed. The old file is still encrypted, and
         DayFrame no longer reads it. But it can hold cached mail, events and contacts from the
         accounts that were connected at the time, and <strong>disconnecting an account does not remove
-        it.</strong> DayFrame never deletes it, and does not currently tell you that it is there. To
-        look for one and delete it:
+        it.</strong> DayFrame never deletes it. It tells you that the file is there, and where, each
+        time it starts until you dismiss the message. To look for one and delete it:
       </p>
       <ul>
         <li>
@@ -832,14 +992,16 @@
           <code>%LOCALAPPDATA%\Packages\&lt;package family name&gt;\LocalState</code>. Delete every
           file whose name starts with <code>dayframe.vault.unreadable-</code>. The rest of the name is
           the date and time it was put aside; there can be up to three files for each one, two of them
-          ending in <code>-wal</code> and <code>-shm</code>. If you brought your data over from a zip
+          ending in <code>-wal</code> and <code>-shm</code>. Delete any file whose name starts with
+          <code>dayframe.vault-wal.orphaned-</code> too: it can hold the last changes to such a
+          database. If you brought your data over from a zip
           install, also look for files whose name starts with
           <code>dayframe.vault.before-import-</code>: that is the database the Store version had
           before the import, kept in the same way.
         </li>
         <li>
-          <strong>Windows, from the zip:</strong> the same <code>dayframe.vault.unreadable-</code>
-          files, in <code>%LOCALAPPDATA%\DayFrame</code>.
+          <strong>Windows, from the zip:</strong> the same
+          <code>dayframe.vault.unreadable-</code> and <code>dayframe.vault-wal.orphaned-</code> files, in <code>%LOCALAPPDATA%\DayFrame</code>.
         </li>
         <li>
           <strong>iPad and iPhone:</strong> the file is in the app's own storage, which you can't
